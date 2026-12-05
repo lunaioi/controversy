@@ -157,7 +157,7 @@ html{font-synthesis-weight:none}
 </style>
 </head>
 <body>
-<script src="controversy.js?v=3"></script>
+<script src="controversy.js?v=7"></script>
 <div class="bg" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="grid"></div><div class="scan"></div></div>
 
 <div class="wrap">
@@ -327,12 +327,12 @@ function save(){store.set("otm_cur",cur)}
 function showPlay(){
   $("play").classList.remove("hide");$("result").classList.add("hide");
   paintFacts();paintTried();paintHint();paintClock();
-  const started=!!cur;$("startBtn").classList.toggle("hide",started);$("dock").classList.toggle("hide",!started);$("rules").classList.toggle("hide",started);
+  const started=!!cur;document.body.classList.toggle("cv-playing",started);$("startBtn").classList.toggle("hide",started);$("dock").classList.toggle("hide",!started);$("rules").classList.toggle("hide",started);
   if(started){runTimer();setTimeout(()=>$("guess").focus({preventScroll:true}),50);$("skipBtn").classList.toggle("hide",wrongs()>=4)}
 }
 function start(){
   audio();sfx.start();buzz(15);
-  cur={id:P.id,t0:Date.now(),g:[],h:false};save();
+  cur={id:P.id,t0:Date.now(),g:[],h:false};save();if(backend)backend.begin(P.id);
   showPlay();paintFacts(0);
 }
 $("startBtn").onclick=start;
@@ -411,7 +411,7 @@ function sqTypes(p){const g=p.g;return Array.from({length:5},(_,i)=>{
   if(g)return i<g.length?(g[i]==="-"?"s":"r"):"o";return"r"})}
 function squares(p){return sqTypes(p).map(t=>({r:"🟥",s:"⬜",b:"🟦",o:"⬛"})[t]).join("")}
 function showResult(fresh){
-  clearInterval(timerT);$("play").classList.add("hide");const box=$("result");box.classList.remove("hide");
+  clearInterval(timerT);document.body.classList.remove("cv-playing");$("play").classList.add("hide");const box=$("result");box.classList.remove("hide");
   const p=played(),A=C[P.c],st=streaks(),all=Object.values(plays).filter(Boolean),wins=all.filter(x=>x.ok).length;
   G.pins=(p.g||[]).filter(c=>c!=="-"&&c!==P.c&&C[c]).map(c=>({ll:C[c].ll}));G.pins.push({ll:A.ll,goal:true});focus(A.ll,3500);
   $("clock").textContent=p.ok?mmss(p.secs):"0:00";$("clock").classList.remove("panic","warn");$("pts").innerHTML=p.ok?`Found in <b>${mmss(p.secs)}</b>`:`Better luck tomorrow`;
@@ -499,9 +499,13 @@ async function shareCard(){const b=$("cardBtn"),lab=b.textContent;b.textContent=
 function supabaseBackend(){
   let sb=null;
   const loadLib=()=>new Promise((res,rej)=>{if(window.supabase&&window.supabase.createClient)return res();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js";s.onload=res;s.onerror=rej;document.head.appendChild(s)});
-  const row=(id,p)=>({puzzle_id:id,play_day:p.d,solved:!!p.ok,fact_n:p.n,secs:Math.min(200,p.secs),score:p.score});
+  const row=(id,p)=>({puzzle_id:id,play_day:p.d,solved:!!p.ok,fact_n:p.n,secs:Math.min(200,p.secs),score:p.score,hint:!!p.h});
+  let ready=null;
   return{
-    async init(){
+    init(){return ready=ready||this._init()},
+    /* The server starts its own 3-minute clock too, so leaderboard points can't be faked. */
+    async begin(id){try{await this.init();if(sb)await sb.rpc("otm_begin",{pid:id})}catch(e){}},
+    async _init(){
       await loadLib();
       sb=window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
       let {data:{session}}=await sb.auth.getSession();

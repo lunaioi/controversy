@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leaderboard · Controversy</title>
+<meta name="description" content="Everyone who plays Controversy, ranked by lifetime points. Search any username to see their rank and level.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"PxNum";src:url(pxnum.woff2) format("woff2");unicode-range:U+23,U+25,U+2C,U+30-39;size-adjust:112%;font-display:swap}
+/* The leaderboard room: the Controversy arcade lobby after hours. Gold, silver and bronze pixel podiums under red, blue and yellow light. */
+:root{color-scheme:dark;--bg:#08070C;--ink:#F7F6FB;--soft:#B9B7C9;--y:#FFD60A;--y2:#FFE97A;--red:#FF3B1F;--blue:#2F5BFF;--gold:#FFD60A;--silver:#D9E2F2;--bronze:#E0884A;--pu:#0B6236;--pu2:#6BD69C;--pud:#064D29;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.11);--edge:rgba(255,255,255,.16);--px:"PxNum","Pixelify Sans",ui-monospace,monospace;
+  --corner:polygon(0 12px,6px 12px,6px 6px,12px 6px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 6px) calc(100% - 12px),calc(100% - 6px) calc(100% - 6px),calc(100% - 12px) calc(100% - 6px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 12px),0 calc(100% - 12px));
+  --corner-s:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;min-height:100svh;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,p,ol,ul{margin:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(10px)}
+/* background light: one colour only, the same dark green as the accents */
+.orb.r{width:70vmax;height:70vmax;left:-34vmax;top:-30vmax;background:radial-gradient(circle,rgba(6,77,41,.55),rgba(6,77,41,.1) 40%,transparent 65%)}
+.orb.b{width:70vmax;height:70vmax;right:-34vmax;top:10vmax;background:radial-gradient(circle,rgba(6,77,41,.45),rgba(6,77,41,.08) 40%,transparent 65%)}
+.orb.p{width:55vmax;height:55vmax;left:-10vmax;top:55vh;background:radial-gradient(circle,rgba(6,77,41,.35),transparent 65%)}
+.grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:24px 24px;-webkit-mask:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);mask:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%)}
+.scan{position:absolute;inset:0;opacity:.05;background:repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 4px)}
+.pg{position:relative;background:linear-gradient(140deg,var(--glass2),var(--glass));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);clip-path:var(--corner);box-shadow:inset 0 0 0 2px var(--edge),inset 0 2px 0 rgba(255,255,255,.1)}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px max(5vw,16px) 90px}
+.eyebrow{font:700 13px/1 var(--px);letter-spacing:.24em;color:var(--soft);text-transform:uppercase}
+.hero{text-align:center;margin-top:24px}
+.hero h1{font:700 clamp(44px,11vw,84px)/1 var(--px);letter-spacing:.02em;margin-top:12px;text-shadow:5px 5px 0 rgba(6,77,41,.7),0 0 40px rgba(6,77,41,.35)}
+.hero h1 span{color:var(--pu2);text-shadow:5px 5px 0 rgba(6,77,41,.8),0 0 30px rgba(11,98,54,.7)}
+.hero p{color:var(--soft);margin-top:10px}
+.hero p b{color:#fff;font-family:var(--px)}
+/* you */
+.you{margin-top:26px;padding:22px clamp(16px,4vw,26px)}
+.you-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.lvbox{display:grid;place-items:center;width:84px;height:84px;flex:none;background:linear-gradient(180deg,#0F7A42,var(--pud));color:#fff;clip-path:var(--corner-s);box-shadow:0 0 30px rgba(11,98,54,.45)}
+.lvbox small{font:700 11px/1 var(--px);letter-spacing:.14em;margin-top:8px}
+.lvbox b{font:700 40px/1 var(--px);margin-top:-14px}
+.you h2{font:700 clamp(24px,5.4vw,32px)/1.1 var(--px)}
+.you .tt{color:var(--pu2);font-weight:700}
+.you .rk{margin-left:auto;text-align:right}
+.you .rk b{display:block;font:700 clamp(34px,8vw,48px)/1 var(--px)}
+.you .rk span{font-size:13px;color:var(--soft)}
+.prog{height:16px;margin:18px 0 6px;background:rgba(255,255,255,.1);display:grid;grid-template-columns:repeat(30,1fr);gap:2px;padding:2px}
+.prog i{background:rgba(255,255,255,.06)}.prog i.on{background:linear-gradient(180deg,#2FA866,var(--pu))}
+.you .note{font-size:14px;color:var(--soft)}
+.you .note b{color:#fff}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:0;margin-top:14px;background:var(--y);color:#1A1500;font:700 17px var(--px);letter-spacing:.05em;text-decoration:none;clip-path:var(--corner-s);box-shadow:0 5px 0 #B38F00}
+/* search */
+.search{margin-top:18px;padding:14px;display:flex;gap:10px;align-items:center}
+.search label{font:700 13px var(--px);letter-spacing:.14em;color:var(--soft);white-space:nowrap}
+.search input{flex:1;min-height:50px;padding:0 14px;border:0;background:rgba(0,0,0,.3);color:#fff;font:700 19px var(--px);letter-spacing:.04em;outline:none;clip-path:var(--corner-s);box-shadow:inset 0 0 0 2px var(--edge)}
+.search input:focus{box-shadow:inset 0 0 0 2px var(--pu)}
+.found{list-style:none;padding:0;display:grid;gap:12px;margin-top:12px}
+.found:empty{display:none}
+.found .none{padding:14px 16px;color:var(--soft)}
+/* podium */
+.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:10px;align-items:end;margin-top:30px}
+.pod{text-align:center}
+.pod .nm{font:700 clamp(15px,3.6vw,20px)/1.15 var(--px);word-break:break-all}
+.pod .lv{font-size:12.5px;color:var(--soft);margin:4px 0 8px;line-height:1.25}
+.pod .pts{font:700 clamp(16px,3.8vw,22px) var(--px);color:var(--c)}
+.pod .blk{margin-top:10px;display:grid;place-items:start center;padding-top:12px;font:700 clamp(40px,10vw,64px)/1 var(--px);color:#1A1500;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));clip-path:var(--corner-s);box-shadow:inset 0 -8px 0 rgba(0,0,0,.2)}
+.pod.g{--c:var(--gold)}.pod.s{--c:var(--silver)}.pod.b{--c:var(--bronze)}
+.pod.g .blk{height:150px;box-shadow:0 0 40px rgba(255,214,10,.35),inset 0 -8px 0 rgba(0,0,0,.2)}.pod.s .blk{height:110px}.pod.b .blk{height:80px}
+.pod.g .crown{font-size:28px;line-height:1;margin-bottom:4px;animation:bob 2s steps(4) infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.pod.empty .nm{color:var(--soft)}
+/* list */
+.list{list-style:none;padding:0;display:grid;gap:12px;margin-top:16px}
+/* glass rows: frosted panel, bright top edge, soft sheen */
+.row{display:grid;grid-template-columns:50px auto 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 16px;min-height:64px;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -14px 24px rgba(0,0,0,.18);clip-path:var(--corner-s);transition:transform .15s,background .15s}
+.row::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 42%,transparent 54%)}
+.row:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06) 55%,rgba(255,255,255,.11))}
+.row:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--pu2),inset 0 1px 0 rgba(255,255,255,.38)}
+.lvc{display:grid;place-items:center;min-width:46px;height:26px;padding:0 6px;font:700 12px/1 var(--px);letter-spacing:.06em;color:#fff;background:linear-gradient(180deg,#0F7A42,var(--pud));box-shadow:0 0 14px rgba(11,98,54,.35);clip-path:var(--corner-s)}
+.pod .lvc{display:inline-grid;margin-bottom:6px}
+.pod{cursor:pointer;border:0;background:none;color:inherit;font:inherit;padding:0}
+.pod.empty{cursor:default}
+.row .n{font:700 20px var(--px);color:var(--soft)}
+.row .who b{display:block;font:700 18px/1.15 var(--px);word-break:break-all}
+.row .who small{font-size:12.5px;color:var(--soft)}
+.row .p{font:700 18px var(--px);text-align:right}
+.row .p small{display:block;font:500 11px "DM Sans";color:var(--soft)}
+.row.me{background:linear-gradient(135deg,rgba(11,98,54,.34),rgba(11,98,54,.1) 55%,rgba(11,98,54,.2));box-shadow:inset 0 0 0 2px var(--pu),inset 0 1px 0 rgba(255,255,255,.38)}
+.row.me .n{color:var(--pu2)}
+.empty{padding:26px 18px;text-align:center;color:var(--soft)}
+.more{margin-top:14px;text-align:center;font-size:14px;color:var(--soft)}
+/* how */
+.how{margin-top:40px}
+.how h2,.ranks h2{font:700 clamp(26px,6vw,36px)/1.1 var(--px);margin:8px 0 14px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.way{padding:16px}
+.way b{display:block;font:700 30px/1 var(--px);color:var(--y)}
+.way span{display:block;margin-top:8px;font-size:14.5px;color:#E2E0EC;line-height:1.35}
+.ranks{margin-top:36px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th{text-align:left;font:700 12px var(--px);letter-spacing:.12em;color:var(--soft);padding:0 10px 8px}
+.tbl td{padding:10px;border-top:1px solid rgba(255,255,255,.08)}
+.tbl td:first-child{font:700 16px var(--px);color:var(--y);white-space:nowrap}
+.tbl td:last-child{text-align:right;font-family:var(--px);white-space:nowrap}
+.tbl th:last-child{text-align:right}
+.foot{position:relative;z-index:1;text-align:center;color:#8C8A9C;font-size:13px;padding:0 16px 40px}
+.hide{display:none!important}
+.sk{height:62px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.1),rgba(255,255,255,.05));background-size:200% 100%;animation:sk 1.2s linear infinite;clip-path:var(--corner-s)}
+@keyframes sk{to{background-position:-200% 0}}
+/* player card */
+.uc{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(4,4,8,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:ucF .2s both}
+.uc-box{position:relative;width:min(380px,100%);padding:26px 22px 22px;text-align:center;background:linear-gradient(150deg,rgba(8,40,24,.55),rgba(20,18,30,.9));-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
+  box-shadow:inset 0 0 0 2px rgba(15,122,66,.7),inset 0 1px 0 rgba(255,255,255,.3),0 0 60px rgba(11,98,54,.35);clip-path:var(--corner);animation:ucP .3s cubic-bezier(.2,1.3,.4,1) both}
+.uc-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;background:rgba(255,255,255,.08);color:#fff;font:700 18px var(--px);clip-path:var(--corner-s)}
+.uc-lv{display:grid;place-items:center;width:92px;height:92px;margin:0 auto;background:linear-gradient(180deg,#0F7A42,var(--pud));clip-path:var(--corner-s);box-shadow:0 0 30px rgba(11,98,54,.5)}
+.uc-lv small{font:700 11px/1 var(--px);letter-spacing:.14em;margin-top:10px}
+.uc-lv b{font:700 44px/1 var(--px);margin-top:-14px}
+.uc h3{font:700 30px/1.1 var(--px);margin-top:14px;word-break:break-all}
+.uc .tt{color:var(--pu2);font-weight:700;margin-top:4px}
+.uc dl{display:grid;grid-template-columns:.8fr 1fr 1.3fr;gap:8px;margin:18px 0 0}
+.uc dl div{padding:10px 6px}
+.uc dl div{padding:10px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);clip-path:var(--corner-s)}
+.uc dt{font:700 11px var(--px);letter-spacing:.14em;color:var(--soft)}
+.uc dd{margin:4px 0 0;font:700 17px/1.15 var(--px);white-space:nowrap}
+.uc .bar{height:12px;margin:16px 0 6px;background:rgba(255,255,255,.1)}
+.uc .bar em{display:block;height:100%;background:linear-gradient(90deg,var(--pud),#2FA866)}
+.uc p{font-size:14px;color:var(--soft)}
+.uc p b{color:#fff}
+@keyframes ucF{from{opacity:0}}@keyframes ucP{from{opacity:0;transform:scale(.85)}}
+@media(max-width:520px){.ways{grid-template-columns:1fr}.row{grid-template-columns:40px auto 1fr auto;gap:10px;padding:12px}.lvc{min-width:40px;font-size:11px}.search{flex-wrap:wrap}.search label{width:100%}.you .rk{margin-left:0;text-align:left;width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{font-synthesis-weight:none}
+</style>
+</head>
+<body>
+<script src="controversy.js?v=7"></script>
+<div class="bg" aria-hidden="true"><div class="orb r"></div><div class="orb b"></div><div class="orb p"></div><div class="grid"></div><div class="scan"></div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">The leaderboard room</p>
+    <h1>LEADER<span>B</span>OARD</h1>
+    <p>Lifetime points from every game. No resets, no mercy. <b id="players">–</b> players ranked.</p>
+  </header>
+
+  <section class="you pg" id="you" aria-live="polite"><div class="sk"></div></section>
+
+  <div class="search pg" role="search">
+    <label for="q">FIND ANYONE</label>
+    <input id="q" type="search" maxlength="15" placeholder="Type a username…" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </div>
+  <ul class="found" id="found" aria-live="polite"></ul>
+
+  <section aria-labelledby="topH">
+    <h2 id="topH" class="eyebrow" style="margin-top:34px;text-align:center">Top 20</h2>
+    <div class="podium" id="podium"></div>
+    <ol class="list" id="list"><li class="sk"></li><li class="sk"></li><li class="sk"></li></ol>
+    <p class="more" id="more"></p>
+  </section>
+
+  <section class="how">
+    <p class="eyebrow">How to climb</p>
+    <h2>Where points come from</h2>
+    <div class="ways">
+      <div class="way pg"><b>+10</b><span>One time, for joining: make a free account and pick your username.</span></div>
+      <div class="way pg"><b>+10</b><span>For every game you play each day: Argument of the Day, Read the Room (all 5) and Off the Map.</span></div>
+      <div class="way pg"><b>+60</b><span>Off the Map bonus: your score ÷ 10. Found it on fact 1, fast? That’s up to 60 extra.</span></div>
+      <div class="way pg"><b>+50</b><span>One time only, the first time you tap a share or copy button. Spread the word.</span></div>
+    </div>
+    <p class="more" style="text-align:left">Guests can look but don’t earn points. Only games played after you pick your username count.</p>
+  </section>
+
+  <section class="ranks">
+    <p class="eyebrow">The levels</p>
+    <h2>What you’ll be called</h2>
+    <table class="tbl"><thead><tr><th>Level</th><th>Title</th><th>Points needed</th></tr></thead><tbody id="tbl"></tbody></table>
+    <p class="more" style="text-align:left">Level 2 takes 300 points. Every level after that needs 500 more than the one before. It goes all the way to level 1000. Good luck.</p>
+  </section>
+</div>
+<p class="foot">Only usernames are public. Emails are never shown.</p>
+
+<script>
+{
+const SB_URL="https://gmvlixcbauhoabzwcfkx.supabase.co",SB_KEY="sb_publishable_K276jok95ABWgy1W93jkgg_ksP147AE";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n).toLocaleString("en-GB");
+const LV=window.CV_level;
+let me=null,top=[];
+async function rpc(name,body){const r=await fetch(`${SB_URL}/rest/v1/rpc/${name}`,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body||{})});if(!r.ok)throw new Error(r.status);return r.json()}
+const lvl=p=>{const v=LV.of(+p);return`Lv ${v.L} · ${LV.title(v.L)}`};
+
+/* levels table */
+(function(){const rows=[];[1,2,3,4,5,6,7,8,9,10,15,20,30,40,50,75,100,200,500,1000].forEach(L=>{let t=0;for(let k=1;k<L;k++)t+=LV.need(k);rows.push(`<tr><td>${L}</td><td>${esc(LV.title(L))}</td><td>${fmt(t)}</td></tr>`)});$("tbl").innerHTML=rows.join("")})();
+
+/* top 20 */
+const people=new Map();const keep=rows=>rows.forEach(r=>people.set(r.username.toLowerCase(),r));
+const norm=r=>({...r,rnk:+r.rnk,points:+r.points,players:+r.players});
+function paintTop(){
+  const pod=[top[1],top[0],top[2]],cls=["s","g","b"];
+  $("podium").innerHTML=pod.map((r,i)=>r?`<button type="button" class="pod ${cls[i]}" data-u="${esc(r.username)}" aria-label="${esc(r.username)}, rank ${r.rnk}. See their card">${cls[i]==="g"?'<div class="crown" aria-hidden="true">👑</div>':""}<span class="lvc">LV ${LV.of(r.points).L}</span><div class="nm">${esc(r.username)}</div><div class="lv">${esc(LV.title(LV.of(r.points).L))}</div><div class="pts">${fmt(r.points)} pts</div><div class="blk" aria-hidden="true">${r.rnk}</div></button>`
+    :`<div class="pod ${cls[i]} empty"><div class="nm">Nobody yet</div><div class="lv">This could be you</div><div class="pts">–</div><div class="blk">${[2,1,3][i]}</div></div>`).join("");
+  const rest=top.slice(3);
+  $("list").innerHTML=rest.length?rest.map(r=>`<li>${rowHtml(r,"points")}</li>`).join(""):(top.length?"":`<li class="empty pg">Nobody’s on the board yet. Make an account and be the first name up there.</li>`);
+  const n=top.length?+top[0].players:0;$("players").textContent=fmt(n);
+  $("more").textContent=n>20?`…and ${fmt(n-20)} more. Search a username above to find anyone.`:"";
+}
+function rowHtml(r,sub){const mine=me&&r.username.toLowerCase()===me.username.toLowerCase(),L=LV.of(r.points).L;
+  return`<button type="button" class="row${mine?" me":""}" data-u="${esc(r.username)}" aria-label="${esc(r.username)}, rank ${r.rnk}, level ${L}. See their card"><span class="n">#${fmt(r.rnk)}</span><span class="lvc">LV ${L}</span><span class="who"><b>${esc(r.username)}${mine?" (you)":""}</b><small>${esc(LV.title(L))}</small></span><span class="p">${fmt(r.points)}<small>${sub==="rank"?`rank ${fmt(r.rnk)} of ${fmt(r.players)}`:"points"}</small></span></button>`}
+async function loadTop(){try{top=(await rpc("lb_top",{n:20})).map(norm);keep(top);paintTop()}catch(e){$("list").innerHTML=`<li class="empty pg">The leaderboard can’t be reached right now. Try again in a minute.</li>`}}
+
+/* player card: tap anyone on the board */
+const joinedText=j=>{if(!j)return"–";const d=new Date(String(j).slice(0,10)+"T12:00:00Z");return isNaN(d)?"–":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+function card(r){
+  const v=LV.of(r.points),pct=v.next?Math.round((r.points-v.base)/(v.next-v.base)*100):100,mine=me&&r.username.toLowerCase()===me.username.toLowerCase(),back=document.activeElement;
+  const o=document.createElement("div");o.className="uc";
+  o.innerHTML=`<div class="uc-box" role="dialog" aria-modal="true" aria-labelledby="ucN"><button type="button" class="uc-x" aria-label="Close">✕</button>
+    <div class="uc-lv"><small>LEVEL</small><b>${v.L}</b></div><h3 id="ucN">${esc(r.username)}${mine?" (you)":""}</h3><div class="tt">${esc(LV.title(v.L))}</div>
+    <dl><div><dt>RANK</dt><dd>#${fmt(r.rnk)}</dd></div><div><dt>POINTS</dt><dd>${fmt(r.points)}</dd></div><div><dt>JOINED</dt><dd>${joinedText(r.joined)}</dd></div></dl>
+    <div class="bar" aria-hidden="true"><em style="width:${pct}%"></em></div>
+    <p>${v.next?`<b>${fmt(v.next-r.points)}</b> points to Level ${v.L+1}`:"Max level. Someone check on them."}</p></div>`;
+  document.body.appendChild(o);
+  const close=()=>{o.remove();removeEventListener("keydown",esck);back&&back.focus&&back.focus()},esck=e=>{if(e.key==="Escape")close()};
+  o.querySelector(".uc-x").onclick=close;o.addEventListener("click",e=>{if(e.target===o)close()});addEventListener("keydown",esck);o.querySelector(".uc-x").focus();
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-u]");if(!b)return;const r=people.get(b.dataset.u.toLowerCase());if(r)card(r)});
+
+/* you */
+function paintYou(){
+  const box=$("you"),acc=window.CV_account();
+  if(me){const v=LV.of(me.points),pct=v.next?(me.points-v.base)/(v.next-v.base):1,on=Math.round(pct*30);
+    box.innerHTML=`<div class="you-row"><div class="lvbox"><small>LEVEL</small><b>${v.L}</b></div><div><p class="eyebrow">That’s you</p><h2>${esc(me.username)}</h2><div class="tt">${esc(LV.title(v.L))}</div></div>
+      <div class="rk"><b>#${fmt(me.rnk)}</b><span>of ${fmt(me.players)} players · ${fmt(me.points)} pts</span></div></div>
+      <div class="prog" aria-hidden="true">${Array.from({length:30},(_,i)=>`<i class="${i<on?"on":""}"></i>`).join("")}</div>
+      <p class="note">${v.next?`<b>${fmt(v.next-me.points)}</b> more points to Level ${v.L+1}.`:"Max level. We’re worried about you."} Play all three games every day to climb faster.</p>`;
+    return}
+  if(acc.signedIn){box.innerHTML=`<p class="eyebrow">Almost there</p><h2 style="margin-top:8px">Pick a username to get on the board</h2><p class="note" style="margin-top:6px">You’ve got an account, you just need a name. It earns you your first 10 points.</p><button class="cta" type="button" id="pickBtn">Pick my username</button>`;
+    $("pickBtn").onclick=()=>window.CV_askName&&CV_askName();return}
+  box.innerHTML=`<p class="eyebrow">You’re a guest</p><h2 style="margin-top:8px">Guests can look, but they don’t get points</h2><p class="note" style="margin-top:6px">Make a free account, pick a username and every game you play from then on goes on the board.</p><a class="cta" href="aod.html?next=leaderboard.html#account">Make a free account</a>`;
+}
+addEventListener("cv:me",e=>{me=e.detail;paintYou();paintTop()});
+setTimeout(async()=>{if(window.CV_loadMe){me=await CV_loadMe();}paintYou();if(me)paintTop()},900);
+
+/* search */
+let qT=null,qN=0;
+$("q").addEventListener("input",()=>{const v=$("q").value.replace(/[^A-Za-z]/g,"");if(v!==$("q").value)$("q").value=v;clearTimeout(qT);qT=setTimeout(()=>find(v),250)});
+async function find(v){const n=++qN;if(!v){$("found").innerHTML="";return}
+  try{const rows=(await rpc("lb_find",{q:v})).map(norm);if(n!==qN)return;keep(rows);
+    $("found").innerHTML=rows.length?rows.map(r=>`<li>${rowHtml(r,"rank")}</li>`).join("")
+      :`<li class="none pg">Nobody called “${esc(v)}” yet. Maybe that’s your username?</li>`;
+  }catch(e){$("found").innerHTML=`<li class="none pg">Search isn’t working right now. Try again in a minute.</li>`}}
+
+loadTop();setInterval(()=>{if(!document.hidden)loadTop()},60000);
+}
+</script>
+</body>
+</html>
