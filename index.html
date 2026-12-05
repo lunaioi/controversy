@@ -12,8 +12,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"PxNum";src:url(pxnum.woff2) format("woff2");unicode-range:U+25,U+30-39;size-adjust:112%;font-display:swap}
+
 /* Controversy home: a dark arcade lobby. Huge pixel title first, then one glass row per game, each lit by its own game's colours. */
-:root{color-scheme:dark;--bg:#08070B;--ink:#F7F6FB;--soft:#B8B6C6;--red:#FF3B1F;--blue:#2F5BFF;--y:#FFD60A;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.12);--edge:rgba(255,255,255,.16);--px:"Pixelify Sans",ui-monospace,monospace;--p:0}
+:root{color-scheme:dark;--bg:#08070B;--ink:#F7F6FB;--soft:#B8B6C6;--red:#FF3B1F;--blue:#2F5BFF;--y:#FFD60A;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.12);--edge:rgba(255,255,255,.16);--px:"PxNum","Pixelify Sans",ui-monospace,monospace;--p:0}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -186,6 +188,8 @@ footer b span{color:var(--y)}
   .hero-in,.cue{transform:none;opacity:1}
   .js .game{opacity:1;transform:none}
 }
+
+html{font-synthesis-weight:none}
 </style>
 </head>
 <body>

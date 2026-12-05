@@ -363,7 +363,7 @@ function renderBout(){
     <h2>${esc(s.name)}</h2>
     ${mine?`<div class="result"><span class="pct">${p[k]}%</span><div class="bar"><i data-w="${p[k]}"></i></div>${mine===k?'<span class="mine">Your pick</span>':""}</div>`:""}
     <p class="case">${esc(s.case)}</p>
-    <details><summary>Read the full case</summary><ul>${s.more.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></details>
+    ${(s.more||[]).length?`<details><summary>Read the full case</summary><ul>${s.more.map(m=>`<li>${esc(m)}</li>`).join("")}</ul></details>`:""}
     ${mine?"":`<button class="pick" type="button" data-k="${k}">${esc(s.name)}</button>`}
   </div>`};
   $("bout").innerHTML=card("a")+`<div class="vs" aria-hidden="true"><span>VS</span></div>`+card("b");

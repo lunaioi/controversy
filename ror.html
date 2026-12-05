@@ -9,11 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"PxNum";src:url(pxnum.woff2) format("woff2");unicode-range:U+25,U+30-39;size-adjust:112%;font-display:swap}
+
 /* VOICE: a late-night arcade game show where the prize is knowing what everyone secretly thinks
    PICTURE: frosted glass panels with stepped pixel corners over drifting amber light and a faint pixel grid; a chunky pixel slider that clicks as you drag
    COLOUR: warm black #0B0A07, signal yellow #FFD60A, amber #FF9F1C, white ink
    TYPE: Pixelify Sans for the game lettering + DM Sans for reading */
-:root{color-scheme:dark;--bg:#0B0A07;--ink:#FFF9E6;--soft:#C9C2A8;--y:#FFD60A;--y2:#FFE97A;--am:#FF9F1C;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.11);--edge:rgba(255,255,255,.16);--px:"Pixelify Sans",ui-monospace,monospace}
+:root{color-scheme:dark;--bg:#0B0A07;--ink:#FFF9E6;--soft:#C9C2A8;--y:#FFD60A;--y2:#FFE97A;--am:#FF9F1C;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.11);--edge:rgba(255,255,255,.16);--px:"PxNum","Pixelify Sans",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;min-height:100svh;overflow-x:clip;position:relative;-webkit-tap-highlight-color:transparent}
@@ -127,6 +129,8 @@ p,h1,h2,h3{margin:0}
 @keyframes spark{to{transform:translate(var(--dx),var(--dy));opacity:0}}
 @media(max-width:520px){.stats{grid-template-columns:1fr 1fr 1fr;gap:6px}.stat b{font-size:24px}.stat{padding:12px 6px}.hist{height:160px;gap:4px}.col i{height:12px}}
 @media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+html{font-synthesis-weight:none}
 </style>
 </head>
 <body>
@@ -298,8 +302,8 @@ function caption(){const s=score(),[t]=title(s);return `I’m ${s==null?"first i
 async function copyCaption(){const c=caption();try{await navigator.clipboard.writeText(c);$("copyOut").textContent="Caption copied. Paste it into TikTok or Instagram."}catch(e){$("copyOut").textContent=c}}
 function lines(x,t,w){const ws=t.split(" "),o=[];let l="";ws.forEach(word=>{const tt=l?l+" "+word:word;if(x.measureText(tt).width>w&&l){o.push(l);l=word}else l=tt});if(l)o.push(l);return o}
 async function drawCard(){
-  try{await Promise.all([document.fonts.load('700 80px "Pixelify Sans"'),document.fonts.load('500 40px "DM Sans"'),document.fonts.load('700 40px "DM Sans"')])}catch(e){}
-  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");const PX=s=>`700 ${s}px "Pixelify Sans", monospace`,DM=(s,w=500)=>`${w} ${s}px "DM Sans", sans-serif`;
+  try{await Promise.all([document.fonts.load('700 80px "Pixelify Sans"'),document.fonts.load('400 80px "PxNum"','0123456789%'),document.fonts.load('500 40px "DM Sans"'),document.fonts.load('700 40px "DM Sans"')])}catch(e){}
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");const PX=s=>`700 ${s}px "PxNum", "Pixelify Sans", monospace`,DM=(s,w=500)=>`${w} ${s}px "DM Sans", sans-serif`;
   x.fillStyle="#0B0A07";x.fillRect(0,0,W,H);
   const g1=x.createRadialGradient(120,200,0,120,200,900);g1.addColorStop(0,"rgba(255,214,10,.55)");g1.addColorStop(1,"rgba(255,214,10,0)");x.fillStyle=g1;x.fillRect(0,0,W,H);
   const g2=x.createRadialGradient(1000,1800,0,1000,1800,900);g2.addColorStop(0,"rgba(255,140,20,.45)");g2.addColorStop(1,"rgba(255,140,20,0)");x.fillStyle=g2;x.fillRect(0,0,W,H);
