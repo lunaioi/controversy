@@ -138,7 +138,7 @@ p,h1,h2,h3{margin:0}
     <a class="brand" href="ror.html"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Read the Room</a>
     <div class="tools">
       <button class="chip" type="button" id="snd" aria-pressed="true">Sound on</button>
-      <a class="chip y" href="./#account" id="acct">Free account</a>
+      <a class="chip y" href="aod.html#account" id="acct">Free account</a>
     </div>
   </header>
 
@@ -281,10 +281,10 @@ function showSummary(){
     <div class="rows">${qs.map(q=>{const r=room(q),m=answers[q.id].v;return`<div class="row pg"><p>${esc(q.q)}</p>
       <div class="mini">${r.oAvg!=null?`<i class="r" style="left:${r.oAvg}%" title="Room"></i>`:""}<i class="u" style="left:${m}%" title="You"></i></div>
       <div class="mini-l"><span>${esc(q.lo)}</span><span><b style="color:var(--y)">■</b> You ${m}% · <b>■</b> Room ${r.oAvg==null?"–":r.oAvg+"%"}</span><span>${esc(q.hi)}</span></div></div>`}).join("")}</div>
-    <div class="acts"><button class="lock" type="button" id="cardBtn">Get my TikTok card</button><button class="ghost" type="button" id="capBtn">Copy caption</button></div>
+    <div class="acts"><button class="lock" type="button" id="cardBtn">Get my score card</button><button class="ghost" type="button" id="capBtn">Copy caption</button></div>
     <div id="copyOut" aria-live="polite"></div>
     <p class="back">New questions in <b id="cd">--:--:--</b></p>
-    <div class="acts"><a class="ghost" href="./">Play Argument of the Day ▸</a></div>
+    <div class="acts"><a class="ghost" href="aod.html">Play Argument of the Day ▸</a></div>
   </div>`;
   $("cardBtn").onclick=shareCard;$("capBtn").onclick=copyCaption;tickCd();
 }
@@ -295,7 +295,7 @@ let cdT=null;function tickCd(){clearInterval(cdT);const f=()=>{const el=$("cd");
 
 /* ── share ── */
 function caption(){const s=score(),[t]=title(s);return `I’m ${s==null?"first in the room":s+"% in sync with the room"} (${t}) on Read the Room 🟨 How well do YOU read people? ${CONFIG.siteLabel} #readtheroom #controversy`}
-async function copyCaption(){const c=caption();try{await navigator.clipboard.writeText(c);$("copyOut").textContent="Caption copied. Paste it into TikTok."}catch(e){$("copyOut").textContent=c}}
+async function copyCaption(){const c=caption();try{await navigator.clipboard.writeText(c);$("copyOut").textContent="Caption copied. Paste it into TikTok or Instagram."}catch(e){$("copyOut").textContent=c}}
 function lines(x,t,w){const ws=t.split(" "),o=[];let l="";ws.forEach(word=>{const tt=l?l+" "+word:word;if(x.measureText(tt).width>w&&l){o.push(l);l=word}else l=tt});if(l)o.push(l);return o}
 async function drawCard(){
   try{await Promise.all([document.fonts.load('700 80px "Pixelify Sans"'),document.fonts.load('500 40px "DM Sans"'),document.fonts.load('700 40px "DM Sans"')])}catch(e){}
@@ -312,13 +312,14 @@ async function drawCard(){
   x.font=PX(40);x.fillStyle="#FFE97A";x.fillText("IN SYNC WITH THE ROOM",80,600);
   x.font=PX(76);x.fillStyle="#fff";x.fillText(t,80,710);
   let y=800;qs.forEach(q=>{const r=room(q),m=answers[q.id].v;
-    x.fillStyle="rgba(255,255,255,.08)";x.fillRect(80,y,920,170);x.fillStyle="rgba(255,255,255,.16)";x.fillRect(80,y,920,3);
-    x.font=DM(30,700);x.fillStyle="#FFF9E6";lines(x,q.q,860).slice(0,2).forEach((l,i)=>x.fillText(l,110,y+46+i*38));
-    x.fillStyle="rgba(255,255,255,.14)";x.fillRect(110,y+128,860,14);
-    if(r.oAvg!=null){x.fillStyle="#fff";x.fillRect(110+r.oAvg/100*860-7,y+118,14,34)}
-    x.fillStyle="#FFD60A";x.fillRect(110+m/100*860-7,y+118,14,34);
-    y+=190});
-  x.font=DM(30);x.fillStyle="rgba(255,249,230,.75)";x.fillText("■ me   □ the room",80,y+30);x.fillStyle="#fff";x.fillRect(206,y+8,22,22);x.fillStyle="#FFD60A";x.fillRect(80,y+8,22,22);
+    x.fillStyle="rgba(255,255,255,.08)";x.fillRect(80,y,920,150);x.fillStyle="rgba(255,255,255,.16)";x.fillRect(80,y,920,3);
+    x.font=DM(28,700);x.fillStyle="#FFF9E6";lines(x,q.q,860).slice(0,2).forEach((l,i)=>x.fillText(l,110,y+42+i*34));
+    x.fillStyle="rgba(255,255,255,.14)";x.fillRect(110,y+112,860,12);
+    if(r.oAvg!=null){x.fillStyle="#fff";x.fillRect(110+r.oAvg/100*860-7,y+102,14,32)}
+    x.fillStyle="#FFD60A";x.fillRect(110+m/100*860-7,y+102,14,32);
+    y+=164});
+  x.font=DM(30);x.fillStyle="rgba(255,249,230,.75)";x.fillStyle="#FFD60A";x.fillRect(80,y+10,22,22);x.fillStyle="rgba(255,249,230,.8)";x.fillText("me",114,y+31);
+  x.fillStyle="#fff";x.fillRect(190,y+10,22,22);x.fillStyle="rgba(255,249,230,.8)";x.fillText("the room",224,y+31);
   x.font=PX(58);x.fillStyle="#fff";x.fillText("How well do YOU",80,1740);x.fillText("read the room?",80,1805);
   x.font=DM(34);x.fillStyle="rgba(255,249,230,.75)";x.fillText(CONFIG.siteLabel,80,1870);
   return c;
@@ -347,7 +348,7 @@ function supabaseBackend(){
         store.set("ror_answers",answers)}
       await this.refresh();
     },
-    async answer(id,v,d){if(!sb)return;const {error}=await sb.from("ror_answers").insert({question_id:id,value:v,question_day:d});if(!error)answers[id].s=1;store.set("ror_answers",answers)},
+    async answer(id,v,d){if(!sb)return;const {error}=await sb.from("ror_answers").insert({question_id:id,value:v,question_day:d});if(!error){answers[id].s=1;if(window.CV_refresh)CV_refresh()}store.set("ror_answers",answers)},
     async refresh(){if(!sb)return;const {data,error}=await sb.rpc("ror_stats",{qids:qs.map(q=>q.id)});if(error)return;
       const t={};(data||[]).forEach(r=>{const s=t[r.question_id]=t[r.question_id]||{b:Array(10).fill(0),n:0,sum:0,hasMine:false};s.b[r.bucket]+=Number(r.n);s.n+=Number(r.n);s.sum+=Number(r.total)});
       Object.entries(t).forEach(([id,s])=>{s.hasMine=!!(answers[id]&&answers[id].s)});stats=t}
