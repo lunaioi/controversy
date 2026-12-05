@@ -4,6 +4,7 @@
   const GAMES=[
     {code:"AOD",name:"Argument of the Day",desc:"Pick a side. See who agrees.",href:"aod.html",dot:"conic-gradient(#FF3B1F 0 50%,#2F5BFF 0 100%)",glow:"rgba(176,60,255,.55)"},
     {code:"ROR",name:"Read the Room",desc:"Slide your answer. See where everyone landed.",href:"ror.html",dot:"#FFD60A",glow:"rgba(255,214,10,.55)"},
+    {code:"OTM",name:"Off the Map",desc:"5 facts. 1 mystery country. 3 minutes.",href:"otm.html",dot:"radial-gradient(circle at 35% 30%,#7FD8FF,#2E8BFF 55%,#0A2A5C)",glow:"rgba(46,139,255,.6)"},
     {code:"???",name:"Next game",desc:"Dropping soon. Stay tuned.",soon:true,dot:"repeating-linear-gradient(45deg,#666 0 3px,#333 3px 6px)",glow:"rgba(255,255,255,.2)"}
   ];
   /* Public project address + publishable key (safe to share; the database rules protect the data). */
@@ -52,7 +53,7 @@
   .cv-pulse{width:8px;height:8px;border-radius:2px;background:#3DFF8A;box-shadow:0 0 0 0 rgba(61,255,138,.6);animation:cvP 2s infinite}
   @keyframes cvP{70%{box-shadow:0 0 0 7px rgba(61,255,138,0)}100%{box-shadow:0 0 0 0 rgba(61,255,138,0)}}
   @media (max-width:980px){.cv{flex-direction:column;align-items:center;gap:8px}.cv-stats{position:static;align-self:flex-end;flex-direction:row;flex-wrap:wrap;justify-content:flex-end}.cv-live{padding:5px 9px;font-size:11px}}
-  @media (max-width:420px){.cv-logo{font-size:12px;letter-spacing:.1em;padding:0 6px}.cv-tab{padding:0 10px}}
+  @media (max-width:420px){.cv-bar{gap:3px;padding:5px}.cv-logo{font-size:11px;letter-spacing:.06em;padding:0 5px}.cv-tab{padding:0 8px;gap:6px}.cv-code{font-size:14px}.cv-tab.soon{display:none}}
   @media (prefers-reduced-motion:reduce){.cv-tab,.cv-more{transition:none}.cv-pulse{animation:none}}`;
   const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 

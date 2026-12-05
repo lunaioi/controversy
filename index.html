@@ -125,6 +125,22 @@ a.game:hover{transform:translateY(-4px);box-shadow:0 40px 100px rgba(0,0,0,.55),
 @keyframes knob{from{left:12%}to{left:84%}}
 .ends{display:flex;justify-content:space-between;margin-top:10px;font:700 12px/1 var(--px);color:#FFE97A}
 
+/* OTM art */
+.otm{--glow:rgba(46,139,255,.45);--accent:#5CE1FF;--on:#03203A;--dot:radial-gradient(circle at 35% 30%,#7FD8FF,#2E8BFF 55%,#0A2A5C);border:2px solid rgba(46,139,255,.85)}
+.otm .art{background:radial-gradient(70% 100% at 85% 0%,rgba(46,139,255,.5),transparent 70%),radial-gradient(50% 80% at 70% 110%,rgba(92,225,255,.32),transparent 70%),#040C1A}
+.otm .art::before{content:"";position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(160,205,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(160,205,255,.6) 1px,transparent 1px);background-size:22px 22px}
+.orbit{position:absolute;right:clamp(16px,4vw,50px);top:46%;transform:translateY(-50%);width:min(380px,38%);aspect-ratio:1}
+.orbit canvas{position:absolute;inset:0;width:100%;height:100%}
+.otmcard{position:absolute;left:4%;bottom:-12%;width:92%;padding:14px 16px;background:linear-gradient(140deg,rgba(140,190,255,.18),rgba(140,190,255,.06));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:inset 0 0 0 2px rgba(92,225,255,.7),0 20px 60px rgba(0,0,0,.45);transform:rotate(-2deg);
+  clip-path:polygon(0 12px,6px 12px,6px 6px,12px 6px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 6px) calc(100% - 12px),calc(100% - 6px) calc(100% - 6px),calc(100% - 12px) calc(100% - 6px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 12px),0 calc(100% - 12px))}
+.otm-top{display:flex;justify-content:space-between;align-items:center;font:700 12px/1 var(--px);letter-spacing:.1em;color:#B8F1FF}
+.otm-top b{font:700 24px/1 var(--px);color:#fff;text-shadow:0 0 14px rgba(46,139,255,.8)}
+.otmcard p{font:700 15px/1.3 "DM Sans";margin:8px 0 10px;color:#fff}
+.otm-type{display:flex;align-items:center;gap:2px;height:38px;padding:0 12px;background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 2px #2E8BFF;font:500 14px "DM Sans";color:#9DB4D0}
+.otm-type i{width:2px;height:18px;background:#5CE1FF;margin-left:2px;animation:caret 1s steps(2) infinite}
+@keyframes caret{50%{opacity:0}}
+
 /* soon */
 .game-soon{--glow:rgba(255,255,255,.15);min-height:260px;--dot:repeating-linear-gradient(45deg,#777 0 3px,#333 3px 6px)}
 .game-soon .art{background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 14px,transparent 14px 28px),#0C0C10}
@@ -173,6 +189,8 @@ footer b span{color:var(--y)}
   .game{min-height:0}
   .art::after{background:linear-gradient(180deg,transparent 0%,rgba(8,7,11,.2) 34%,rgba(8,7,11,.9) 56%,rgba(8,7,11,.97))}
   .info{padding-top:250px}
+  .orbit{top:16px;right:10px;width:min(220px,58%);transform:none}
+  .otmcard{left:-45%;bottom:-4%;width:118%}
   .mock,.pxcard{top:26px;right:50%;width:min(320px,82%);transform:translateX(50%) rotate(2deg)}
   .pxcard{transform:translateX(50%) rotate(-2deg)}
   .mock .mq{font-size:17px}
@@ -254,6 +272,25 @@ html{font-synthesis-weight:none}
       </div>
     </a>
 
+    <a class="game otm" href="otm.html">
+      <div class="art" aria-hidden="true">
+        <div class="orbit"><canvas id="hglobe" width="480" height="480"></canvas>
+          <div class="otmcard">
+            <div class="otm-top"><span>Fact 1 · 500 pts</span><b>2:41</b></div>
+            <p>One of its islands was left completely empty after a 2017 hurricane.</p>
+            <div class="otm-type">Type a country…<i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <span class="code"><i></i>OTM</span>
+        <h3>Off the Map</h3>
+        <p class="what">One mystery country a day. Five niche facts, the hardest first. Every wrong guess unlocks an easier one. Find it before the 3-minute clock runs out.</p>
+        <ul class="expect"><li>1 country a day</li><li>3 minutes, strictly</li><li>Up to 600 points</li><li>Keep a streak</li></ul>
+        <div class="row"><span class="play">Play OTM ▸</span><span class="cnt" data-game="OTM" hidden></span></div>
+      </div>
+    </a>
+
     <div class="game game-soon">
       <div class="art" aria-hidden="true"><div class="q3">???</div></div>
       <div class="info">
@@ -326,6 +363,20 @@ const $=id=>document.getElementById(id);
 const H=[8,12,10,16,22,18,26,30,24,34,40,46,38,52,60,70,82,90,78,64,50,42,30,20,12];
 $("hist").innerHTML=H.map((h,k)=>`<i class="${k>=16&&k<=19?"top":""}" style="--h:${h}%;--k:${k}"></i>`).join("");
 $("blocks").insertAdjacentHTML("afterbegin",Array.from({length:18},(_,k)=>`<i class="${k<13?"f":""}"></i>`).join(""));
+
+/* OTM mini picture: a spinning pixel globe */
+(function(){const cv=$("hglobe");if(!cv)return;const x=cv.getContext("2d"),L=atob("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAfvAAAAAAAAAAAAAAAAAAAAAAAAx37///+AAAAAGoABAAAAAAAAAAAAAIe8P///wAA8AAAAAA0AAAAAAAAAAAwADw////4AAIAAAAAAHAAAAAAAAAAALivwAf//wAAAAADAAP/wAHIAAAAAADsj38AH/+gAAAAAEAH///OAAAAgBgAAfw3/gB/+gAAAgAMHe///+/9gBAP/7/nbdrwD/+AAAH/Ag7H////////8H//////g8H/gAAAf/6//f////////Mf/////9H4D4A+AA+ev///////////AP/////4A0B4AAAD5/////////////Af1////gHgA4AAAP5///////////LwAHgD///gH0AAAAAG4/////////+AMAABAC///4D+AAAAGCx/////////4A4AAAAB////n/gAAAOCR/////////4A4AAAAAf///3/wAAAbH//////////9AgAAAAAP/////gAAADf//////////9AAAAAAAF////0YAAAB///////////8AAAAAAAD////8EAAAB///v///////5AAAAAAAD////+AAAAB/f5f///////wAAAAAAAD////gAAAAfxnwP///////jgAAAAAAD///+AAAAAPCb3///////+AAAAAAAAD///8AAAAAfCJf//////+ECAAAAAAAB///8AAAAAGDRf///////mMAAAAAAAA///8AAAAAH+Ai///////E8AAAAAAAAf//wAAAAAP/AA///////BgAAAAAAAAP//gAAAAAf/73///////gAAAAAAAAAD/AQAAAAAf//9/f/////gAAAAAAAAAF+AQAAAAB///+/n/////AAAAAAAAAAC+AAAAAAB///+fwH///+AAAAAAAAAAAeAwAAAAD////f/D///8gAAAAAAAAAAeGEAAAAD////v+B/j/AAAAAAAAAAAAPMAwAAAD////n+AfB+gAAAAAAAAAAAD8AAAAAD////34AeBfAgAAAAAAAAAAAPAAAAAH////3gAcAfAgAAAAAAAAAAADAAAAAD////6AAcAfgwAAAAAAAAAAABBwAAAD////8wAMATAIAAAAAAAAAAAAr/AAAB/////gAIASAAAAAAAAAAAAAAH/gAAA/////gACAAAIAAAAAAAAAAAAH/8AAAYH///AAAAsGAAAAAAAAAAAAAH/+AAAAB//+AAAAUOAAAAAAAAAAAAAP/+AAAAB//8AAAAc+gAAAAAAAAAAAAP//gAAAD//4AAAAMeBgAAAAAAAAAAAP//8AAAB//wAAAAGdCuAAAAAAAAAAAf///AAAA//wAAAACAAHgAAAAAAAAAAP///gAAA//wAAAAB4AHggAAAAAAAAAH///AAAAf/wAAAAACIDQIAAAAAAAAAH//+AAAAf/wAAAAAAAAAAAAAAAAAAAD//+AAAA//wgAAAAABxAAAAAAAAAAAD//8AAAA//wgAAAAAHxgBAAAAAAAAAA//8AAAA//zgAAAAAf/gAAAAAAAAAAAf/8AAAA//DgAAAAAf/gAAAAAAAAAAAf/8AAAAf/DAAAAAD//4CAAAAAAAAAAf/wAAAAf/DAAAAAH//4AAAAAAAAAAAf/AAAAAf+DAAAAAH//8AAAAAAAAAAAf/AAAAAP8AAAAAAH//+AAAAAAAAAAA/+AAAAAP8AAAAAAH//+AAAAAAAAAAA/8AAAAAH4AAAAAAD//+AAAAAAAAAAA/8AAAAAHwAAAAAADwf8AAAAAAAAAAA/gAAAAAAAAAAAAACAP4AAAAAAAAAAB/wAAAAAAAAAAAAAAAD4AEAAAAAAAAB+AAAAAAAAAAAAAAAAAAAGAAAAAAAAB6AAAAAAAAAAAAAAAAAwAMAAAAAAAAA8AAAAAAAAAAAAAAAAAQAYAAAAAAAAB4AAAAAAAAAAAAAAAAAAAwAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAACAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAA8AAf/8d/AAAAAAAAAAAAkAAAAAAACP/+H//////AAAAAAAAAAA+AAAAIf////+////////AAAAAAAOMKPAAAB///////////////gAAAH/8D//8AAAH//////////////4AAAF/////8AAAP///////////////4AAIf/////gwBwf///////////////4AAAH//////AAD////////////////wAAA///////+f//////////////////A/wH///////////////////////////////////////////////////////////////////////////////////////"),P=[],r=d=>d*Math.PI/180;
+  for(let i=0;i<90;i++)for(let j=0;j<180;j++){const k=i*180+j;if(L.charCodeAt(k>>3)>>(7-(k&7))&1)P.push([r(89-2*i),r(-179+2*j)])}
+  let lon=10;const lat=r(16),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(){const S=cv.width,R=S*.42,c=S/2,d=Math.max(3,S/120);x.clearRect(0,0,S,S);
+    const h=x.createRadialGradient(c,c,R*.9,c,c,R*1.18);h.addColorStop(0,"rgba(92,225,255,.35)");h.addColorStop(1,"rgba(92,225,255,0)");x.fillStyle=h;x.fillRect(0,0,S,S);
+    const g=x.createRadialGradient(c-R*.35,c-R*.4,R*.1,c,c,R);g.addColorStop(0,"#0F4C9E");g.addColorStop(.7,"#082A5E");g.addColorStop(1,"#041633");x.fillStyle=g;x.beginPath();x.arc(c,c,R,0,7);x.fill();
+    const l0=r(lon);for(const[a,b]of P){const dl=b-l0,ca=Math.cos(a),z=Math.sin(lat)*Math.sin(a)+Math.cos(lat)*ca*Math.cos(dl);if(z<=0)continue;
+      x.fillStyle=`rgba(${120+80*z|0},${215+30*z|0},255,${.25+.75*z})`;x.fillRect(Math.round(c+R*ca*Math.sin(dl)-d/2),Math.round(c-R*(Math.cos(lat)*Math.sin(a)-Math.sin(lat)*ca*Math.cos(dl))-d/2),d,d)}
+    x.strokeStyle="rgba(160,215,255,.55)";x.lineWidth=2;x.beginPath();x.arc(c,c,R,0,7);x.stroke()}
+  let vis=true,last=0;const spd=still?5:18;if("IntersectionObserver" in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+  (function f(t){const dt=Math.min(.1,Math.max(0,((t||0)-last)/1000));last=t||0;if(vis&&!document.hidden){lon-=spd*dt;draw()}requestAnimationFrame(f)})();draw();
+})();
 
 /* "Sent by" banner from a friend's link */
 const clean=s=>(s||"").replace(/[^\p{L}\p{N} '._-]/gu,"").replace(/\s+/g," ").trim().slice(0,20);
