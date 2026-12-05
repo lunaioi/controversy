@@ -1,0 +1,364 @@
+{
+ "questions": [
+  {
+   "id": "r001",
+   "q": "You walk into the wrong lecture and it’s already started. Do you leave?",
+   "lo": "I’d stay",
+   "hi": "I’d leave"
+  },
+  {
+   "id": "r002",
+   "q": "Reading your partner’s messages is fine if you think they’re lying.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r003",
+   "q": "Splitting the bill equally when you only had a side salad is fair.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r004",
+   "q": "You find £50 on a shop floor. Do you hand it in?",
+   "lo": "Keep it",
+   "hi": "Hand it in"
+  },
+  {
+   "id": "r005",
+   "q": "Your mate’s new haircut is awful and they ask what you think. Honest?",
+   "lo": "Lie",
+   "hi": "Honest"
+  },
+  {
+   "id": "r006",
+   "q": "Men gossip more than women.",
+   "lo": "False",
+   "hi": "True"
+  },
+  {
+   "id": "r007",
+   "q": "Would you date your best friend’s ex?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r008",
+   "q": "Being on your phone at the dinner table is rude.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r009",
+   "q": "Ghosting is fine after two dates.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r010",
+   "q": "Would you report a friend for cheating in an exam?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r011",
+   "q": "Tipping should be optional.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r012",
+   "q": "Would you take a job you hate for double the money?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r013",
+   "q": "A secret close friendship with someone they used to fancy is cheating.",
+   "lo": "Not cheating",
+   "hi": "Cheating"
+  },
+  {
+   "id": "r014",
+   "q": "You’d forgive a partner who cheated once.",
+   "lo": "Never",
+   "hi": "Forgive"
+  },
+  {
+   "id": "r015",
+   "q": "Parents should be able to read their 15-year-old’s messages.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r016",
+   "q": "Would you lie on your CV to get a job?",
+   "lo": "Never",
+   "hi": "Yes"
+  },
+  {
+   "id": "r017",
+   "q": "Influencing is a real job.",
+   "lo": "False",
+   "hi": "True"
+  },
+  {
+   "id": "r018",
+   "q": "Would you rather be feared than liked?",
+   "lo": "Liked",
+   "hi": "Feared"
+  },
+  {
+   "id": "r019",
+   "q": "Leaving a group chat without saying anything is disrespectful.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r020",
+   "q": "Would you tell your friend their partner hit on you?",
+   "lo": "Keep quiet",
+   "hi": "Tell them"
+  },
+  {
+   "id": "r021",
+   "q": "Reclining your seat on a plane is fine.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r022",
+   "q": "Would you move abroad for a partner?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r023",
+   "q": "You get the wrong order and it’s better than yours. Send it back?",
+   "lo": "Keep it",
+   "hi": "Send it back"
+  },
+  {
+   "id": "r024",
+   "q": "Being late is a sign of disrespect.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r025",
+   "q": "Would you date someone who earns way less than you?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r026",
+   "q": "Uni is worth the debt.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r027",
+   "q": "Would you sign a prenup?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r028",
+   "q": "Unfollowing a friend on social media is a betrayal.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r029",
+   "q": "Your date has food in their teeth. Do you tell them?",
+   "lo": "Ignore it",
+   "hi": "Tell them"
+  },
+  {
+   "id": "r030",
+   "q": "Couples should share their phone passwords.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r031",
+   "q": "A coworker is stealing small stuff from work. Do you snitch?",
+   "lo": "Keep quiet",
+   "hi": "Snitch"
+  },
+  {
+   "id": "r032",
+   "q": "Taking a selfie at a funeral is okay.",
+   "lo": "Never",
+   "hi": "Fine"
+  },
+  {
+   "id": "r033",
+   "q": "Would you want to know the date you’ll die?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r034",
+   "q": "Regifting is fine.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r035",
+   "q": "Texting your ex ‘happy birthday’ is fine.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r036",
+   "q": "Skip your best friend’s wedding for a once-in-a-lifetime trip?",
+   "lo": "Go to wedding",
+   "hi": "Take the trip"
+  },
+  {
+   "id": "r037",
+   "q": "Kids under 12 shouldn’t have smartphones.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r038",
+   "q": "Would you go back to an ex who’s changed?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r039",
+   "q": "Chasing a friend for £10 they owe you is petty.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r040",
+   "q": "Your boss sends you a friend request. Accept?",
+   "lo": "Decline",
+   "hi": "Accept"
+  },
+  {
+   "id": "r041",
+   "q": "People who never post online are hiding something.",
+   "lo": "False",
+   "hi": "True"
+  },
+  {
+   "id": "r042",
+   "q": "A man should always walk on the road side of the pavement.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r043",
+   "q": "Rich and alone, or broke and loved?",
+   "lo": "Broke & loved",
+   "hi": "Rich & alone"
+  },
+  {
+   "id": "r044",
+   "q": "Clapping when the plane lands is cringe.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r045",
+   "q": "Your partner leaves their phone unlocked. Do you look?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r046",
+   "q": "Long-distance relationships never work.",
+   "lo": "False",
+   "hi": "True"
+  },
+  {
+   "id": "r047",
+   "q": "A stranger asks for your number nicely. Do you give it?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r048",
+   "q": "Pets are family, the same as people.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r049",
+   "q": "Would you tell your best friend you can’t stand their partner?",
+   "lo": "Keep quiet",
+   "hi": "Tell them"
+  },
+  {
+   "id": "r050",
+   "q": "Saying ‘I love you’ after a month is too soon.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r051",
+   "q": "Would you date someone 10 years older?",
+   "lo": "No",
+   "hi": "Yes"
+  },
+  {
+   "id": "r052",
+   "q": "Leaving someone on read is worse than not opening it.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r053",
+   "q": "Would you cancel plans because something better came up?",
+   "lo": "Never",
+   "hi": "Yes"
+  },
+  {
+   "id": "r054",
+   "q": "Money can buy happiness.",
+   "lo": "False",
+   "hi": "True"
+  },
+  {
+   "id": "r055",
+   "q": "You see your friend’s partner on a dating app. Screenshot and send?",
+   "lo": "Stay out",
+   "hi": "Send it"
+  },
+  {
+   "id": "r056",
+   "q": "Going Dutch on a first date is fine.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r057",
+   "q": "Would you rather be famous or rich?",
+   "lo": "Rich",
+   "hi": "Famous"
+  },
+  {
+   "id": "r058",
+   "q": "Lying to protect someone’s feelings is the right thing to do.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  },
+  {
+   "id": "r059",
+   "q": "Would you read a text that pops up on someone else’s phone?",
+   "lo": "Look away",
+   "hi": "Read it"
+  },
+  {
+   "id": "r060",
+   "q": "Your friend group should always come before your relationship.",
+   "lo": "Disagree",
+   "hi": "Agree"
+  }
+ ]
+}

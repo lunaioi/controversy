@@ -1,0 +1,1594 @@
+{
+"daily": [
+{
+"id": "wheels-doors",
+"spice": 1,
+"q": "Are there more wheels or doors in the world?",
+"a": {
+"name": "More wheels",
+"trait": "Realist",
+"case": "Every toy car, office chair, suitcase, pram, bin and shopping trolley has wheels. Toy companies have made billions of tiny cars, and every single one has four.",
+"more": [
+"Office chairs usually have five wheels each.",
+"Think of all the toys in every kid’s bedroom on Earth."
+]
+},
+"b": {
+"name": "More doors",
+"trait": "Rebel",
+"case": "Count every door in every home, office, wardrobe, kitchen cupboard, fridge and microwave. One house can have dozens of doors and barely a wheel in sight.",
+"more": [
+"A single kitchen can have more doors than most people own wheels.",
+"Cars have about as many doors as wheels, so they cancel out."
+]
+}
+},
+{
+"id": "man-pays",
+"spice": 2,
+"q": "Should the man pay on the first date?",
+"a": {
+"name": "Yes, he pays",
+"trait": "Romantic",
+"case": "It’s a small gesture that shows effort and intention. Old-fashioned? Maybe. But romance is allowed to be old-fashioned.",
+"more": [
+"Plenty of people still read it as a sign he’s serious.",
+"It’s one dinner, not a lifetime contract."
+]
+},
+"b": {
+"name": "Split it",
+"trait": "Realist",
+"case": "It’s a date, not a job interview. Splitting the bill means nobody owes anybody anything, and that’s what equal actually looks like.",
+"more": [
+"Dating is expensive for everyone now.",
+"Equality has to work both ways."
+]
+}
+},
+{
+"id": "phone-check",
+"spice": 3,
+"q": "Is it ever okay to go through your partner’s phone?",
+"a": {
+"name": "If you suspect something",
+"trait": "Rebel",
+"case": "If your gut is screaming that something’s wrong, you deserve the truth. Someone with nothing to hide shouldn’t panic about you looking.",
+"more": [
+"Gut feelings exist for a reason.",
+"Months of doubt can be worse than one awkward check."
+]
+},
+"b": {
+"name": "Never",
+"trait": "Rulebook",
+"case": "Snooping destroys trust whatever you find. If you feel the need to check their phone, the relationship is already broken.",
+"more": [
+"Privacy doesn’t end when a relationship starts.",
+"Talk to them. If you can’t, that’s your answer."
+]
+}
+},
+{
+"id": "christmas-november",
+"spice": 1,
+"q": "Are Christmas decorations in November acceptable?",
+"a": {
+"name": "Bring it on",
+"trait": "Romantic",
+"case": "Winter is long, cold and dark. If fairy lights make November better, why wait for a date on the calendar to be happy?",
+"more": [
+"Shops start Christmas in October anyway.",
+"More weeks of joy from the same decorations."
+]
+},
+"b": {
+"name": "Not before December",
+"trait": "Rulebook",
+"case": "Christmas loses its magic when it lasts two months. Let November be November and give Bonfire Night its moment.",
+"more": [
+"Waiting is half of what makes it special.",
+"By Christmas Day you’re already sick of it."
+]
+}
+},
+{
+"id": "tell-cheating",
+"spice": 3,
+"q": "Your best friend’s partner is cheating. Do you tell them?",
+"a": {
+"name": "Tell them now",
+"trait": "Blunt",
+"case": "If it were you, you’d want to know. A real friend tells you the truth even when it hurts, and keeping quiet makes you part of the lie.",
+"more": [
+"They’ll find out eventually, and then find out you knew.",
+"Every day you wait, they’re being fooled."
+]
+},
+"b": {
+"name": "Stay out of it",
+"trait": "Diplomat",
+"case": "You might be wrong, and the messenger always gets blamed. Plenty of friendships have ended for telling the truth while the couple stayed together.",
+"more": [
+"You rarely know the full story of someone else’s relationship.",
+"People often side with their partner, not the friend who told."
+]
+}
+},
+{
+"id": "santa",
+"spice": 2,
+"q": "Is it wrong to tell kids Santa is real?",
+"a": {
+"name": "It’s harmless magic",
+"trait": "Romantic",
+"case": "Believing in Santa is one of the best parts of being a kid. Every child finds out eventually, and most remember it with a smile.",
+"more": [
+"Lots of adults say it was a happy part of childhood.",
+"Imagination is good for kids."
+]
+},
+"b": {
+"name": "It’s lying to them",
+"trait": "Blunt",
+"case": "You tell your kids never to lie, then you lie to them for years. Santa can be a story you play together, not a hoax.",
+"more": [
+"Some kids feel genuinely betrayed when they find out.",
+"You can keep the fun without pretending it’s true."
+]
+}
+},
+{
+"id": "men-women-friends",
+"spice": 3,
+"q": "Can men and women really be just friends?",
+"a": {
+"name": "Of course they can",
+"trait": "Romantic",
+"case": "Plenty of people have close friends of the opposite sex with zero attraction. Assuming otherwise says more about you than about them.",
+"more": [
+"Friendship is about who you click with, not their gender.",
+"Not every connection has to be romantic."
+]
+},
+"b": {
+"name": "Someone catches feelings",
+"trait": "Realist",
+"case": "One of you has thought about it, even once. Ask around and almost everyone has a story where ‘just friends’ didn’t stay that way.",
+"more": [
+"Ask yourself if your partner would be fine with it.",
+"Being close and attracted to each other often go hand in hand."
+]
+}
+},
+{
+"id": "straw",
+"spice": 1,
+"q": "Does a straw have one hole or two?",
+"a": {
+"name": "One hole",
+"trait": "Rebel",
+"case": "A straw is a doughnut stretched long. Mathematicians say it has exactly one hole running all the way through.",
+"more": [
+"In topology, a straw and a doughnut are the same shape.",
+"Block one end and you don’t have one hole left, you have a cup."
+]
+},
+"b": {
+"name": "Two holes",
+"trait": "Realist",
+"case": "Put one finger in each end. Two openings, two holes. Stop overthinking it.",
+"more": [
+"Ask anyone how many holes a pipe has and they’ll point at both ends.",
+"Words mean what normal people use them to mean."
+]
+}
+},
+{
+"id": "ghosting",
+"spice": 2,
+"q": "Is ghosting ever okay?",
+"a": {
+"name": "Sometimes, yes",
+"trait": "Lone",
+"case": "You don’t owe a stranger from an app a breakup speech. After a date or two, silence is a clear enough answer.",
+"more": [
+"If someone made you uncomfortable, ghosting can be the safe option.",
+"Not every chat needs a formal ending."
+]
+},
+"b": {
+"name": "Never, just say it",
+"trait": "Blunt",
+"case": "One text takes ten seconds: ‘I don’t feel it, good luck.’ Ghosting is cowardly and leaves people guessing for weeks.",
+"more": [
+"Being left hanging hurts more than a polite no.",
+"How you end things says a lot about you."
+]
+}
+},
+{
+"id": "age-gap",
+"spice": 3,
+"q": "Is a 10-year age gap a red flag?",
+"a": {
+"name": "Massive red flag",
+"trait": "Realist",
+"case": "At 20 and 30 you’re living completely different lives. Ask why someone older wants a partner so much younger.",
+"more": [
+"Power and experience aren’t equal at that gap when you’re young.",
+"Friends and family usually notice first."
+]
+},
+"b": {
+"name": "Age is just a number",
+"trait": "Romantic",
+"case": "Between two adults, it’s their business. Nobody blinks at 40 and 50, and plenty of happy couples have a bigger gap than that.",
+"more": [
+"Maturity doesn’t follow birthdays.",
+"What matters is how they treat each other."
+]
+}
+},
+{
+"id": "kids-wedding",
+"spice": 2,
+"q": "Is it okay to ban kids from your wedding?",
+"a": {
+"name": "My day, my rules",
+"trait": "Lone",
+"case": "Weddings cost a fortune and you get one shot. Wanting a calm, adult evening isn’t a crime.",
+"more": [
+"Parents get a rare night off.",
+"Vows interrupted by a screaming toddler are forever on video."
+]
+},
+"b": {
+"name": "That’s selfish",
+"trait": "Loyal",
+"case": "Weddings are about family coming together. Ban the kids and some parents can’t come at all.",
+"more": [
+"Childcare for a whole day isn’t cheap or easy.",
+"Kids on the dance floor are half the fun."
+]
+}
+},
+{
+"id": "location",
+"spice": 2,
+"q": "Should couples share their location 24/7?",
+"a": {
+"name": "Yes, it’s normal",
+"trait": "Loyal",
+"case": "It’s for safety and convenience, not spying. If you’re where you said you’d be, what’s the problem?",
+"more": [
+"Handy for knowing when someone’s nearly home.",
+"Useful if something ever goes wrong."
+]
+},
+"b": {
+"name": "That’s controlling",
+"trait": "Lone",
+"case": "Trust means not needing to watch a dot on a map. Everyone deserves some privacy, even in a relationship.",
+"more": [
+"Tracking can turn into checking up.",
+"If you need to track them, do you trust them?"
+]
+}
+},
+{
+"id": "thirst-trap",
+"spice": 3,
+"q": "Is liking someone’s thirst trap a kind of cheating?",
+"a": {
+"name": "It’s disrespect",
+"trait": "Loyal",
+"case": "You know exactly what that photo is for. Liking it in public, where your partner can see, sends a message.",
+"more": [
+"Would you do it with your partner standing next to you?",
+"Small things show where someone’s head is."
+]
+},
+"b": {
+"name": "It’s just a like",
+"trait": "Lone",
+"case": "It’s a double tap, not an affair. Policing someone’s likes is a fast way to make a relationship miserable.",
+"more": [
+"Finding people attractive is human.",
+"Trust is shown in actions, not likes."
+]
+}
+},
+{
+"id": "gorilla",
+"spice": 1,
+"q": "Could 100 unarmed men beat one gorilla?",
+"a": {
+"name": "The men win",
+"trait": "Loyal",
+"case": "One gorilla can’t fight a hundred people at once. Pile on, pin the arms, and numbers win.",
+"more": [
+"A gorilla tires like any animal.",
+"Teamwork is how humans beat stronger animals for thousands of years."
+]
+},
+"b": {
+"name": "Gorilla wins",
+"trait": "Realist",
+"case": "A silverback is many times stronger than a man, and most people would run the moment the first few got thrown. A hundred scared men isn’t an army.",
+"more": [
+"An adult male gorilla can weigh more than 150 kg.",
+"Courage disappears when you see the person next to you go flying."
+]
+}
+},
+{
+"id": "plane",
+"spice": 1,
+"q": "Could you land a plane if both pilots passed out?",
+"a": {
+"name": "Yes, with help",
+"trait": "Romantic",
+"case": "Air traffic control would talk you through every step, and modern planes can nearly fly themselves. Stay calm, follow instructions, land.",
+"more": [
+"Many airliners have systems that can help with landing.",
+"Controllers are trained to guide people through emergencies."
+]
+},
+"b": {
+"name": "No chance",
+"trait": "Realist",
+"case": "Just finding the right radio button would be hard. Real pilots train for years, and panic would do the rest.",
+"more": [
+"A cockpit has hundreds of switches and screens.",
+"Pilots train for many hours before carrying passengers."
+]
+}
+},
+{
+"id": "recline",
+"spice": 2,
+"q": "Is reclining your seat on a plane rude?",
+"a": {
+"name": "It’s my seat",
+"trait": "Lone",
+"case": "You paid for the seat and the button is right there. If airlines didn’t want you to recline, they’d take it away.",
+"more": [
+"Long flights are miserable bolt upright.",
+"The person behind can recline too."
+]
+},
+"b": {
+"name": "It’s rude",
+"trait": "Diplomat",
+"case": "Reclining steals space from the person behind you, who paid the same fare. At the very least, ask first.",
+"more": [
+"Their laptop and drink are now in their lap.",
+"A tiny bit of comfort for you, a lot of misery for them."
+]
+}
+},
+{
+"id": "emotional-cheating",
+"spice": 3,
+"q": "Is emotional cheating worse than physical cheating?",
+"a": {
+"name": "Emotional is worse",
+"trait": "Romantic",
+"case": "A one-off mistake is one thing. Sharing your heart, secrets and late-night talks with someone else is choosing them, again and again.",
+"more": [
+"Emotional affairs often last for months.",
+"It means they replaced you, not just slipped up."
+]
+},
+"b": {
+"name": "Physical is worse",
+"trait": "Realist",
+"case": "Talking is one thing. Crossing that physical line is a choice you can’t take back, and it’s the betrayal most people can’t forgive.",
+"more": [
+"There’s no grey area once it’s physical.",
+"Most people say it’s the line they can’t get past."
+]
+}
+},
+{
+"id": "friends-ex",
+"spice": 2,
+"q": "Can you stay friends with your ex?",
+"a": {
+"name": "Yes, if it’s over",
+"trait": "Diplomat",
+"case": "If you were friends first, or you’ve both moved on, why throw away years of knowing someone?",
+"more": [
+"Some exes become your most honest friends.",
+"Shared friend groups make it easier for everyone."
+]
+},
+"b": {
+"name": "No, never",
+"trait": "Realist",
+"case": "Feelings don’t just switch off. Staying friends usually means someone is secretly hoping, and new partners hate it.",
+"more": [
+"It’s hard to move on when they’re still around.",
+"Ask your next partner how they’d feel about it."
+]
+}
+},
+{
+"id": "post-partner",
+"spice": 2,
+"q": "If your partner never posts you, are they hiding you?",
+"a": {
+"name": "Yes, it’s suspicious",
+"trait": "Loyal",
+"case": "They post their food, their gym and their mates, but never you? Something’s off.",
+"more": [
+"Posting is a small way of saying ‘I’m taken’.",
+"Ask yourself who they don’t want to see it."
+]
+},
+"b": {
+"name": "Some people are private",
+"trait": "Lone",
+"case": "Not everyone puts their life online. Someone who doesn’t post you might just want to keep something real for themselves.",
+"more": [
+"Lots of strong couples barely post at all.",
+"What they do offline matters more."
+]
+}
+},
+{
+"id": "cancel",
+"spice": 3,
+"q": "Should people be cancelled for things they said 10 years ago?",
+"a": {
+"name": "Actions have consequences",
+"trait": "Rulebook",
+"case": "If you said something hateful, you meant it then. Time passing doesn’t erase the people you hurt.",
+"more": [
+"An apology only counts if it comes before you’re caught.",
+"Public figures should be held to a higher standard."
+]
+},
+"b": {
+"name": "People grow up",
+"trait": "Diplomat",
+"case": "Everyone has said stupid things as a teenager. If people can’t change, what’s the point of learning?",
+"more": [
+"Judge who someone is now, not who they were at 15.",
+"Nobody’s old messages would survive that test."
+]
+}
+},
+{
+"id": "cereal",
+"spice": 1,
+"q": "Is cereal a soup?",
+"a": {
+"name": "Yes, it’s soup",
+"trait": "Rebel",
+"case": "Solid food floating in a liquid, eaten with a spoon from a bowl. That’s a soup, and cereal ticks every box.",
+"more": [
+"Cold soups like gazpacho exist, so temperature doesn’t matter.",
+"Sweet soups exist in lots of cuisines."
+]
+},
+"b": {
+"name": "No, obviously",
+"trait": "Rulebook",
+"case": "Soup is cooked and made as one dish. Cereal is dry food you pour milk on. Calling it soup is just trolling.",
+"more": [
+"Nobody has ever said ‘pass the soup’ at breakfast.",
+"Milk is not a broth."
+]
+}
+},
+{
+"id": "water-wet",
+"spice": 1,
+"q": "Is water wet?",
+"a": {
+"name": "Yes, it’s wet",
+"trait": "Rebel",
+"case": "Water is always touching more water. If being covered in liquid makes something wet, a swimming pool is soaking.",
+"more": [
+"Ask anyone who’s fallen in a lake.",
+"If it feels wet, it’s wet."
+]
+},
+"b": {
+"name": "No, it makes things wet",
+"trait": "Rulebook",
+"case": "Wet describes something that has liquid on it. Water is the liquid, so it can’t be wet, the same way fire isn’t burnt.",
+"more": [
+"Wetness is what water does to other things.",
+"Is air windy?"
+]
+}
+},
+{
+"id": "earn-less",
+"spice": 2,
+"q": "Would you date someone who earns way less than you?",
+"a": {
+"name": "Money doesn’t matter",
+"trait": "Romantic",
+"case": "You’re choosing a person, not a salary. Kindness, loyalty and ambition matter more than a payslip.",
+"more": [
+"Incomes change over a lifetime.",
+"Plenty of great people work in low-paid jobs."
+]
+},
+"b": {
+"name": "It causes problems",
+"trait": "Realist",
+"case": "Different budgets mean different holidays, nights out and goals. Over time, that gap creates resentment on both sides.",
+"more": [
+"Money is one of the most common things couples argue about.",
+"Someone always ends up paying more, and it gets noticed."
+]
+}
+},
+{
+"id": "cheater-change",
+"spice": 3,
+"q": "Can a cheater ever change?",
+"a": {
+"name": "People can change",
+"trait": "Romantic",
+"case": "One terrible choice doesn’t define someone forever. With real regret and real effort, people do become better partners.",
+"more": [
+"Some couples say they came back stronger.",
+"Growth is possible if they own it."
+]
+},
+"b": {
+"name": "Once a cheater...",
+"trait": "Realist",
+"case": "If they did it once, they know they can get away with it. Why bet your heart on someone who already chose to break it?",
+"more": [
+"Trust is easy to break and slow to rebuild.",
+"You’ll always wonder."
+]
+}
+},
+{
+"id": "tipping",
+"spice": 2,
+"q": "Should tipping be expected in the UK?",
+"a": {
+"name": "Always tip",
+"trait": "Diplomat",
+"case": "Hospitality pay is low and staff work hard. A tip is a small way to say thanks, and it makes a real difference to them.",
+"more": [
+"Ten per cent is a small amount to you.",
+"Good service deserves recognition."
+]
+},
+"b": {
+"name": "Pay staff properly",
+"trait": "Blunt",
+"case": "Why should customers top up wages? Businesses should pay people properly and put real prices on the menu.",
+"more": [
+"Service charges are already added to many bills.",
+"Tipping culture keeps creeping into everything."
+]
+}
+},
+{
+"id": "prenup",
+"spice": 2,
+"q": "Should every couple sign a prenup?",
+"a": {
+"name": "Yes, it’s sensible",
+"trait": "Realist",
+"case": "Nobody plans to divorce, but lots of people do. A prenup is insurance, and agreeing while you still love each other is the kindest time.",
+"more": [
+"It can make a split quicker and less bitter.",
+"Protects things like family businesses."
+]
+},
+"b": {
+"name": "It’s planning to fail",
+"trait": "Romantic",
+"case": "Marriage means all in. Signing a contract for how you’ll split up feels like betting against yourselves on day one.",
+"more": [
+"Trust is the whole point of getting married.",
+"It can make one partner feel less valued."
+]
+}
+},
+{
+"id": "billionaires",
+"spice": 3,
+"q": "Should billionaires exist?",
+"a": {
+"name": "Yes, they earned it",
+"trait": "Lone",
+"case": "They built companies that millions of people choose to use, and created jobs along the way. Success shouldn’t be capped.",
+"more": [
+"Most billionaire wealth is tied up in businesses, not cash.",
+"Taking big risks deserves big rewards."
+]
+},
+"b": {
+"name": "Nobody needs a billion",
+"trait": "Loyal",
+"case": "No one works a billion pounds harder than a nurse. That much money while people can’t afford heating is a failure of the system.",
+"more": [
+"Wealth that size buys power, not just comfort.",
+"Workers help create it but see little of it."
+]
+}
+},
+{
+"id": "million-social",
+"spice": 1,
+"q": "Would you quit social media forever for £1 million?",
+"a": {
+"name": "Instantly",
+"trait": "Realist",
+"case": "A million pounds changes your life. Social media mostly wastes your time. Easiest decision you’ll ever make.",
+"more": [
+"Think of the hours you’d get back every day.",
+"You can still text your friends."
+]
+},
+"b": {
+"name": "Not a chance",
+"trait": "Loyal",
+"case": "It’s how you keep up with friends, find work, follow news and share your life. A million doesn’t go as far as it used to.",
+"more": [
+"Some careers only exist online.",
+"Missing out on everything forever is a big price."
+]
+}
+},
+{
+"id": "aliens",
+"spice": 1,
+"q": "Have aliens already visited Earth?",
+"a": {
+"name": "Yes, it’s hidden",
+"trait": "Rebel",
+"case": "The universe is unimaginably big, and governments have admitted to studying objects they can’t explain. Something has been here.",
+"more": [
+"The US military has released videos of unexplained objects.",
+"We’d be the last to be told."
+]
+},
+"b": {
+"name": "No, show me proof",
+"trait": "Realist",
+"case": "Everyone has a camera in their pocket and yet there isn’t one clear photo. Extraordinary claims need extraordinary evidence.",
+"more": [
+"Most sightings turn out to be planes, balloons or drones.",
+"Space is far too big to cross easily."
+]
+}
+},
+{
+"id": "joint-money",
+"spice": 2,
+"q": "Joint bank account or keep your money separate?",
+"a": {
+"name": "Joint, we’re a team",
+"trait": "Loyal",
+"case": "If you share a life, share the money. Separate pots just keep score, and couples shouldn’t keep score.",
+"more": [
+"Makes bills and big goals simpler.",
+"Nothing hidden, nothing to argue about."
+]
+},
+"b": {
+"name": "Separate, always",
+"trait": "Lone",
+"case": "Your own money means your own freedom. Share bills in a joint pot if you like, but keep something that’s yours.",
+"more": [
+"Protects you if things go wrong.",
+"No arguments over who bought what."
+]
+}
+},
+{
+"id": "meat",
+"spice": 3,
+"q": "Is eating meat morally wrong?",
+"a": {
+"name": "Yes, it’s wrong",
+"trait": "Blunt",
+"case": "We don’t need meat to live well, and animals feel pain and fear. Choosing a burger over a life is hard to defend.",
+"more": [
+"Factory farming affects billions of animals.",
+"Meat also has a big environmental footprint."
+]
+},
+"b": {
+"name": "No, it’s natural",
+"trait": "Realist",
+"case": "Humans have eaten meat for as long as we’ve existed. Choosing ethically raised meat is reasonable, not evil.",
+"more": [
+"Meat is an easy source of protein and nutrients.",
+"Plenty of cultures are built around food traditions."
+]
+}
+},
+{
+"id": "live-together",
+"spice": 2,
+"q": "Should you live together before getting married?",
+"a": {
+"name": "Yes, test it first",
+"trait": "Realist",
+"case": "You don’t really know someone until you’ve shared a bathroom. Better to find out now than after the wedding.",
+"more": [
+"Shows how you handle money and chores together.",
+"Saves on rent too."
+]
+},
+"b": {
+"name": "No, wait",
+"trait": "Rulebook",
+"case": "Moving in should be something you build towards after marriage. Waiting makes that step mean something.",
+"more": [
+"Many traditions and faiths value waiting.",
+"Commitment first, then the shared keys."
+]
+}
+},
+{
+"id": "public-proposal",
+"spice": 2,
+"q": "Is a public proposal romantic or pressure?",
+"a": {
+"name": "So romantic",
+"trait": "Romantic",
+"case": "Shouting your love in front of the world is the ultimate grand gesture. It’s a story you’ll both tell forever.",
+"more": [
+"Friends and family get to share the moment.",
+"Big love deserves a big moment."
+]
+},
+"b": {
+"name": "It’s pressure",
+"trait": "Blunt",
+"case": "With a crowd watching, saying no feels impossible. A proposal should be about your partner, not an audience.",
+"more": [
+"Lots of people hate being the centre of attention.",
+"If they say no, everyone saw it."
+]
+}
+},
+{
+"id": "ai-art",
+"spice": 3,
+"q": "Is AI art real art?",
+"a": {
+"name": "Yes, it’s a new tool",
+"trait": "Rebel",
+"case": "Photography was called ‘not real art’ too. Art is about the idea and the choices, and AI is just another brush.",
+"more": [
+"Artists have always used new technology.",
+"The person still decides what it makes."
+]
+},
+"b": {
+"name": "No, it’s not art",
+"trait": "Rulebook",
+"case": "Art comes from human skill, experience and struggle. Typing a sentence into a machine trained on other artists’ work isn’t the same.",
+"more": [
+"Many artists never agreed to have their work used for training.",
+"Effort and craft are part of what makes art meaningful."
+]
+}
+},
+{
+"id": "homework",
+"spice": 1,
+"q": "Should homework be banned?",
+"a": {
+"name": "Ban it",
+"trait": "Rebel",
+"case": "Kids already spend most of the day at school. Evenings should be for family, sport, hobbies and rest.",
+"more": [
+"Adults don’t want to work after work either.",
+"Homework stresses out parents too."
+]
+},
+"b": {
+"name": "Keep it",
+"trait": "Rulebook",
+"case": "Practice is how learning sticks. A bit of homework builds habits that matter later in life.",
+"more": [
+"Revision at home makes exams easier.",
+"It teaches people to manage their own time."
+]
+}
+},
+{
+"id": "rich-famous",
+"spice": 1,
+"q": "Would you rather be rich or famous?",
+"a": {
+"name": "Rich",
+"trait": "Realist",
+"case": "All the freedom, none of the paparazzi. You can go to the shop in your pyjamas and nobody cares.",
+"more": [
+"Fame without money is just stress.",
+"Privacy is the real luxury."
+]
+},
+"b": {
+"name": "Famous",
+"trait": "Rebel",
+"case": "Fame opens every door, and money usually follows. Being remembered beats being anonymous and comfortable.",
+"more": [
+"Brands pay famous people just to show up.",
+"You can use a platform to change things."
+]
+}
+},
+{
+"id": "stay-home",
+"spice": 2,
+"q": "Should one parent stay at home with the kids?",
+"a": {
+"name": "Yes, if you can",
+"trait": "Loyal",
+"case": "Kids grow up fast, and having a parent at home in those years is something money can’t buy.",
+"more": [
+"Childcare costs can eat a whole salary.",
+"Someone is always there when it matters."
+]
+},
+"b": {
+"name": "Both should work",
+"trait": "Lone",
+"case": "Financial independence protects both parents, and kids benefit from seeing both of them build careers.",
+"more": [
+"Long career breaks can be hard to come back from.",
+"Good childcare helps kids socialise."
+]
+}
+},
+{
+"id": "friends-ex-dating",
+"spice": 3,
+"q": "Is dating your friend’s ex ever okay?",
+"a": {
+"name": "If it’s real, yes",
+"trait": "Romantic",
+"case": "You can’t choose who you fall for. If it’s been a while and it’s genuine, a good friend will understand.",
+"more": [
+"Some couples met exactly this way.",
+"Ask your friend first, then decide."
+]
+},
+"b": {
+"name": "Never, it’s the code",
+"trait": "Loyal",
+"case": "Some lines you just don’t cross. Billions of people on Earth and you pick the one your friend loved?",
+"more": [
+"The friendship rarely survives it.",
+"Loyalty means sometimes walking away."
+]
+}
+},
+{
+"id": "under-16-social",
+"spice": 2,
+"q": "Should under-16s be banned from social media?",
+"a": {
+"name": "Ban it",
+"trait": "Rulebook",
+"case": "Social media is designed to be addictive, and young teens are the most vulnerable. Australia has already banned under-16s from major platforms.",
+"more": [
+"Childhoods used to happen offline.",
+"Parents can’t fight billion-pound apps alone."
+]
+},
+"b": {
+"name": "Teach, don’t ban",
+"trait": "Rebel",
+"case": "Bans don’t work. Kids get around them in minutes. Teach them to use it safely instead of pushing them into hidden accounts.",
+"more": [
+"It’s where friendships and hobbies happen now.",
+"Learning online safety young helps later."
+]
+}
+},
+{
+"id": "uni-worth",
+"spice": 2,
+"q": "Is university still worth it?",
+"a": {
+"name": "Yes, it opens doors",
+"trait": "Rulebook",
+"case": "Many careers still require a degree, and uni gives you skills, friends and independence you can’t get anywhere else.",
+"more": [
+"Graduates tend to earn more over their careers.",
+"It’s a few years to work out who you are."
+]
+},
+"b": {
+"name": "Not anymore",
+"trait": "Rebel",
+"case": "Tens of thousands of pounds of debt for a degree that may not get you a job? Apprenticeships and real skills pay off sooner.",
+"more": [
+"You can learn almost anything online now.",
+"Earning while learning beats owing."
+]
+}
+},
+{
+"id": "cut-parents",
+"spice": 3,
+"q": "Is it ever okay to cut off your parents?",
+"a": {
+"name": "Yes, if they’re toxic",
+"trait": "Lone",
+"case": "Being related doesn’t give anyone the right to hurt you. Protecting your peace sometimes means walking away.",
+"more": [
+"Respect has to go both ways.",
+"Your mental health matters."
+]
+},
+"b": {
+"name": "Family is family",
+"trait": "Loyal",
+"case": "Parents make mistakes, but they gave you your life. Cutting them off is permanent, and many people regret it later.",
+"more": [
+"Boundaries can work without cutting contact.",
+"You only get one set of parents."
+]
+}
+},
+{
+"id": "group-chat",
+"spice": 1,
+"q": "Is leaving the group chat rude?",
+"a": {
+"name": "It’s my phone",
+"trait": "Lone",
+"case": "If the chat is 400 memes a day and nothing for you, leaving is self-care, not an insult.",
+"more": [
+"Muting is just leaving with extra steps.",
+"Real friends can text you directly."
+]
+},
+"b": {
+"name": "It’s so rude",
+"trait": "Loyal",
+"case": "Everyone sees ‘you left the group’. It’s a public snub, so just mute it like a normal person.",
+"more": [
+"It makes people wonder what they did.",
+"Group chats are how friend groups stay alive."
+]
+}
+},
+{
+"id": "influencer",
+"spice": 2,
+"q": "Is being an influencer a real job?",
+"a": {
+"name": "Yes, it’s real work",
+"trait": "Rebel",
+"case": "Filming, editing, pitching brands and running a business by yourself, every day. If it pays the bills, it’s a job.",
+"more": [
+"Top creators earn more than many professionals.",
+"It takes years to build an audience."
+]
+},
+"b": {
+"name": "Not a real job",
+"trait": "Rulebook",
+"case": "Posting your life for free stuff isn’t a career. It isn’t a skill society needs, and it can vanish overnight.",
+"more": [
+"One change to the app and it’s gone.",
+"It mostly sells things to people."
+]
+}
+},
+{
+"id": "four-day-week",
+"spice": 2,
+"q": "Should the four-day work week be normal?",
+"a": {
+"name": "Yes, same pay",
+"trait": "Rebel",
+"case": "People do their best work rested. In a large UK trial in 2022, most of the companies chose to keep the four-day week afterwards.",
+"more": [
+"Fewer sick days and less burnout.",
+"More time for family and life."
+]
+},
+"b": {
+"name": "It won’t work",
+"trait": "Realist",
+"case": "Hospitals, shops and schools need people every day. A four-day week works for some offices, not the real world.",
+"more": [
+"Customers don’t stop needing things on Fridays.",
+"Someone has to cover the gap."
+]
+}
+},
+{
+"id": "zoos",
+"spice": 2,
+"q": "Should zoos be banned?",
+"a": {
+"name": "Yes, free them",
+"trait": "Romantic",
+"case": "Wild animals belong in the wild, not in enclosures for our entertainment. Watching a lion pace a cage isn’t education.",
+"more": [
+"Documentaries can teach without captivity.",
+"Some animals show stress in captivity."
+]
+},
+"b": {
+"name": "Zoos save species",
+"trait": "Realist",
+"case": "Good zoos breed endangered animals and fund conservation in the wild. Without them, some species would already be gone.",
+"more": [
+"Some species have been returned to the wild after breeding programmes.",
+"Seeing animals up close inspires kids to care."
+]
+}
+},
+{
+"id": "vote-16",
+"spice": 2,
+"q": "Should 16-year-olds be allowed to vote?",
+"a": {
+"name": "Yes, let them",
+"trait": "Rebel",
+"case": "At 16 you can work and pay tax. Decisions about the future affect young people most, so they should have a say.",
+"more": [
+"Scotland and Wales already let 16-year-olds vote in some elections.",
+"Starting young builds the habit of voting."
+]
+},
+"b": {
+"name": "No, too young",
+"trait": "Rulebook",
+"case": "At 16 most people are still at school and living with their parents. Voting should come with full adult responsibility.",
+"more": [
+"Adulthood in law mostly starts at 18.",
+"Young people can be easily swayed online."
+]
+}
+},
+{
+"id": "found-cash",
+"spice": 2,
+"q": "You find £500 on the street. Do you keep it?",
+"a": {
+"name": "Finders keepers",
+"trait": "Rebel",
+"case": "Cash has no name on it. You’ll never find the owner, so it’s basically luck. Treat yourself.",
+"more": [
+"Handing it in might just mean someone else keeps it.",
+"Lucky days don’t come often."
+]
+},
+"b": {
+"name": "Hand it in",
+"trait": "Rulebook",
+"case": "Someone might be desperate for that money, like rent or a gift. Imagine it was yours.",
+"more": [
+"Keeping money when you could reasonably find the owner can count as theft in the UK.",
+"Karma is real."
+]
+}
+},
+{
+"id": "gym-filming",
+"spice": 2,
+"q": "Is filming people at the gym for content okay?",
+"a": {
+"name": "Public space, fair game",
+"trait": "Rebel",
+"case": "If you’re in a public gym, you might end up in the background of someone’s video. That’s life now.",
+"more": [
+"Most people are only in the background.",
+"Filming your own workout is normal."
+]
+},
+"b": {
+"name": "Never without asking",
+"trait": "Diplomat",
+"case": "People go to the gym to work on themselves, not to be mocked online. Filming strangers is how people get humiliated.",
+"more": [
+"Many gyms ban filming other members.",
+"Nobody wants to go viral mid-squat."
+]
+}
+},
+{
+"id": "tattoos-job",
+"spice": 2,
+"q": "Should tattoos affect getting a job?",
+"a": {
+"name": "First impressions count",
+"trait": "Rulebook",
+"case": "Some jobs need a certain image, and customers judge. Employers have a right to set a dress code.",
+"more": [
+"Some industries still expect a formal look.",
+"You can always cover them up."
+]
+},
+"b": {
+"name": "Judge the work",
+"trait": "Rebel",
+"case": "Ink doesn’t change how well you do your job. Judging tattoos is just old-fashioned prejudice.",
+"more": [
+"Lots of people have tattoos now.",
+"Skills matter, not skin."
+]
+}
+},
+{
+"id": "snitch-exam",
+"spice": 2,
+"q": "Would you report a friend for cheating in an exam?",
+"a": {
+"name": "Yes, it’s unfair",
+"trait": "Rulebook",
+"case": "Everyone else revised for weeks. Cheating steals grades and places from people who earned them.",
+"more": [
+"Grades decide uni places and jobs.",
+"Staying quiet makes you part of it."
+]
+},
+"b": {
+"name": "Never snitch",
+"trait": "Loyal",
+"case": "Friends don’t get friends in trouble. Talk to them yourself if it bothers you, but reporting is a betrayal.",
+"more": [
+"It isn’t your job to police your mates.",
+"You’d lose the friendship for good."
+]
+}
+},
+{
+"id": "ai-scared",
+"spice": 2,
+"q": "Should we be scared of AI?",
+"a": {
+"name": "Yes, slow down",
+"trait": "Realist",
+"case": "It’s changing jobs, art and the truth itself faster than anyone can keep up. Being careful isn’t paranoia.",
+"more": [
+"Fake videos are getting harder to spot.",
+"Even some AI experts are calling for caution."
+]
+},
+"b": {
+"name": "No, it’ll help",
+"trait": "Romantic",
+"case": "Every big invention was feared at first. AI could help cure diseases and take away boring work.",
+"more": [
+"People feared electricity and the internet too.",
+"Tools are what we make of them."
+]
+}
+},
+{
+"id": "job-hop",
+"spice": 2,
+"q": "Job hopping: smart or disloyal?",
+"a": {
+"name": "Smart, chase the money",
+"trait": "Lone",
+"case": "Companies cut jobs without a second thought. Moving jobs is often the fastest way to a pay rise.",
+"more": [
+"Loyalty is rarely paid back.",
+"New jobs mean new skills."
+]
+},
+"b": {
+"name": "Loyalty pays off",
+"trait": "Loyal",
+"case": "Staying put builds trust, a reputation and real promotions. Constant hopping looks bad on a CV.",
+"more": [
+"Employers worry you’ll leave them too.",
+"Deep experience beats short stints."
+]
+}
+},
+{
+"id": "lend-money",
+"spice": 2,
+"q": "Should you ever lend money to friends?",
+"a": {
+"name": "Yes, that’s friendship",
+"trait": "Loyal",
+"case": "If a friend is in trouble and you can help, you help. That’s the whole point of having each other.",
+"more": [
+"They’d do the same for you.",
+"Money can be replaced. Friends can’t."
+]
+},
+"b": {
+"name": "Never, it ruins things",
+"trait": "Realist",
+"case": "Lend money and you lose either the money or the friend, often both. Only give what you’re happy never to see again.",
+"more": [
+"Asking for it back is always awkward.",
+"Resentment builds quietly."
+]
+}
+},
+{
+"id": "rent-split",
+"spice": 2,
+"q": "Should couples split rent 50/50 if one earns way more?",
+"a": {
+"name": "50/50 is fair",
+"trait": "Lone",
+"case": "You both live there, you both pay the same. Simple, equal and nobody owes anyone.",
+"more": [
+"Keeps money out of the relationship.",
+"Equal partners pay equally."
+]
+},
+"b": {
+"name": "Split it by income",
+"trait": "Loyal",
+"case": "If one earns double, 50/50 leaves the other one broke. Paying in proportion is what a real team does.",
+"more": [
+"Both of you keep the same share of your pay.",
+"Nobody has to say no to everything."
+]
+}
+},
+{
+"id": "break-up-text",
+"spice": 2,
+"q": "Is breaking up over text ever okay?",
+"a": {
+"name": "Yes, it’s kinder",
+"trait": "Diplomat",
+"case": "It gives the other person space to react privately, instead of in a café in front of strangers.",
+"more": [
+"Sometimes meeting in person isn’t safe.",
+"Short relationships don’t need a meeting."
+]
+},
+"b": {
+"name": "Do it face to face",
+"trait": "Blunt",
+"case": "If they were worth dating, they’re worth a conversation. Ending it by text is the coward’s way out.",
+"more": [
+"They deserve to ask questions.",
+"It’s basic respect."
+]
+}
+},
+{
+"id": "parents-messages",
+"spice": 2,
+"q": "Should parents read their teenager’s messages?",
+"a": {
+"name": "Yes, it’s their job",
+"trait": "Rulebook",
+"case": "Kids face real dangers online. A parent who checks is a parent who cares.",
+"more": [
+"Groomers and bullies hide in DMs.",
+"Privacy is earned with trust."
+]
+},
+"b": {
+"name": "No, teens need privacy",
+"trait": "Rebel",
+"case": "Reading their messages teaches them to hide things better. Trust and talking keep teens safer than spying.",
+"more": [
+"Teens need space to grow up.",
+"Snooping can wreck the relationship."
+]
+}
+}
+],
+"special": [
+{
+"id": "regift",
+"date": "12-24",
+"occasion": "Christmas Eve",
+"spice": 2,
+"q": "Is regifting a present ever okay?",
+"a": {
+"name": "Yes, it’s smart",
+"trait": "Realist",
+"case": "An unwanted gift sitting in a drawer helps nobody. Passing it to someone who’ll actually love it is the opposite of wasteful.",
+"more": [
+"Most people never find out.",
+"Better than it going in the bin."
+]
+},
+"b": {
+"name": "No, it’s tacky",
+"trait": "Romantic",
+"case": "A gift should be chosen for that person. Handing on something you didn’t want says they weren’t worth the effort.",
+"more": [
+"Get caught once and it’s remembered forever.",
+"It’s the thought that counts, and there wasn’t one."
+]
+}
+},
+{
+"id": "xmas-family",
+"date": "12-25",
+"occasion": "Christmas Day",
+"spice": 3,
+"q": "Christmas Day: your family or your partner’s?",
+"a": {
+"name": "Mine, always",
+"trait": "Loyal",
+"case": "Your family raised you and Christmas is their day too. Your partner can see theirs on Boxing Day.",
+"more": [
+"Traditions matter most at Christmas.",
+"You only get so many Christmases with your parents."
+]
+},
+"b": {
+"name": "Take turns",
+"trait": "Diplomat",
+"case": "You’re a team now. Alternating years is the only fair way, and refusing to compromise is a red flag.",
+"more": [
+"Both families deserve you.",
+"It saves the same fight every December."
+]
+}
+},
+{
+"id": "hate-gift",
+"date": "12-26",
+"occasion": "Boxing Day",
+"spice": 2,
+"q": "Should you tell someone you hate the present they got you?",
+"a": {
+"name": "Be honest",
+"trait": "Blunt",
+"case": "If you pretend to love it, you’ll get the same thing every year. A kind truth now saves money and fake smiles later.",
+"more": [
+"They’d probably rather swap it.",
+"Honesty is a gift too."
+]
+},
+"b": {
+"name": "Smile and say thanks",
+"trait": "Diplomat",
+"case": "Someone spent time and money thinking of you. Telling them it was wrong just hurts them for nothing.",
+"more": [
+"It’s one day of pretending.",
+"You can quietly return it."
+]
+}
+},
+{
+"id": "nye-out",
+"date": "12-31",
+"occasion": "New Year’s Eve",
+"spice": 3,
+"q": "Is it a red flag if your partner goes out without you on New Year’s Eve?",
+"a": {
+"name": "Huge red flag",
+"trait": "Loyal",
+"case": "Midnight is the one moment of the year couples share. If they’d rather be with their mates, that tells you where you rank.",
+"more": [
+"Who are they kissing at midnight?",
+"Plans should include you."
+]
+},
+"b": {
+"name": "Let them live",
+"trait": "Lone",
+"case": "You’re a couple, not one person. Healthy relationships survive one night apart, even this one.",
+"more": [
+"Trust doesn’t switch off at midnight.",
+"You can still call at 12."
+]
+}
+},
+{
+"id": "resolutions",
+"date": "01-01",
+"occasion": "New Year’s Day",
+"spice": 1,
+"q": "Are New Year’s resolutions pointless?",
+"a": {
+"name": "Total waste of time",
+"trait": "Realist",
+"case": "Most of them are dead by February. If you really wanted to change, you wouldn’t wait for a date on the calendar.",
+"more": [
+"Gyms count on people quitting.",
+"Change happens any day, not just 1 January."
+]
+},
+"b": {
+"name": "Fresh starts work",
+"trait": "Romantic",
+"case": "A new year gives you a reason to try. Even if you only keep half of it, you’re better than you were.",
+"more": [
+"Small wins still count.",
+"Everyone needs a starting line."
+]
+}
+},
+{
+"id": "gym-newbies",
+"date": "01-02",
+"occasion": "New Year gym",
+"spice": 2,
+"q": "January gym newbies: welcome or annoying?",
+"a": {
+"name": "Welcome them",
+"trait": "Diplomat",
+"case": "Everyone was new once. Judging beginners is exactly why people feel too scared to start.",
+"more": [
+"Most regulars started in January too.",
+"A nod from a regular can keep someone going."
+]
+},
+"b": {
+"name": "Get off my bench",
+"trait": "Blunt",
+"case": "They take over every machine, film everything and quit by February. Regulars are allowed to be annoyed for a month.",
+"more": [
+"Learn the rules: wipe down, rerack.",
+"Peak hours become impossible."
+]
+}
+},
+{
+"id": "dry-january",
+"date": "01-05",
+"occasion": "Dry January",
+"spice": 1,
+"q": "Is Dry January worth it?",
+"a": {
+"name": "Yes, try it",
+"trait": "Rulebook",
+"case": "Better sleep, more money and a clearer head. A month off shows you how much you actually rely on a drink.",
+"more": [
+"Lots of people keep drinking less afterwards.",
+"Your bank balance will thank you."
+]
+},
+"b": {
+"name": "It’s just a trend",
+"trait": "Rebel",
+"case": "One sober month then a big February doesn’t fix anything. Drink sensibly all year instead of making it a challenge.",
+"more": [
+"Moderation beats extremes.",
+"It turns into a personality for a month."
+]
+}
+},
+{
+"id": "valentines",
+"date": "02-14",
+"occasion": "Valentine’s Day",
+"spice": 3,
+"q": "Is it a red flag if your partner does nothing for Valentine’s?",
+"a": {
+"name": "Red flag",
+"trait": "Romantic",
+"case": "It’s one day a year to make an effort. Doing nothing isn’t ‘not into commercial stuff’, it’s not bothering.",
+"more": [
+"Effort is free.",
+"Small gestures count."
+]
+},
+"b": {
+"name": "It’s a scam anyway",
+"trait": "Realist",
+"case": "Overpriced roses and set menus don’t prove love. How they treat you the other 364 days is what matters.",
+"more": [
+"Restaurants double their prices.",
+"Love isn’t a calendar event."
+]
+}
+},
+{
+"id": "april-prank",
+"date": "04-01",
+"occasion": "April Fools’",
+"spice": 1,
+"q": "Are pranks on your partner ever actually funny?",
+"a": {
+"name": "Yes, lighten up",
+"trait": "Rebel",
+"case": "Laughing together is half of a good relationship. A harmless prank shows you’re comfortable enough to be silly.",
+"more": [
+"The best couples have inside jokes.",
+"If you can’t laugh, what’s the point?"
+]
+},
+"b": {
+"name": "Never funny",
+"trait": "Rulebook",
+"case": "Most pranks are just someone being embarrassed or scared for content. That’s not a joke, that’s disrespect.",
+"more": [
+"Trust is built on feeling safe.",
+"It’s only funny for the person filming."
+]
+}
+},
+{
+"id": "uniform",
+"date": "09-01",
+"occasion": "Back to school",
+"spice": 1,
+"q": "Should school uniforms be scrapped?",
+"a": {
+"name": "Scrap them",
+"trait": "Rebel",
+"case": "They cost families a fortune and teach nothing. Let kids express themselves and learn in comfort.",
+"more": [
+"Branded items can be expensive.",
+"Many countries do fine without them."
+]
+},
+"b": {
+"name": "Keep them",
+"trait": "Rulebook",
+"case": "Uniforms stop kids competing over clothes and brands. Everyone looks the same, so nobody gets picked on for what they wear.",
+"more": [
+"Saves the daily outfit argument.",
+"Builds a sense of belonging."
+]
+}
+},
+{
+"id": "halloween-costume",
+"date": "10-31",
+"occasion": "Halloween",
+"spice": 3,
+"q": "Is a revealing Halloween costume okay when you’re in a relationship?",
+"a": {
+"name": "Wear what you want",
+"trait": "Lone",
+"case": "It’s a costume party, not a betrayal. Being in a relationship doesn’t mean your partner picks your outfit.",
+"more": [
+"Confidence isn’t cheating.",
+"Trust means not policing clothes."
+]
+},
+"b": {
+"name": "Have some respect",
+"trait": "Loyal",
+"case": "You know what that outfit says and who will be looking. Being taken means thinking about how your partner feels.",
+"more": [
+"Would you be fine if they did it?",
+"Some things are about respect, not rules."
+]
+}
+},
+{
+"id": "fireworks",
+"date": "11-05",
+"occasion": "Bonfire Night",
+"spice": 2,
+"q": "Should fireworks be banned for the public?",
+"a": {
+"name": "Ban them",
+"trait": "Rulebook",
+"case": "Pets panic, veterans struggle and people get hurt every year. Keep fireworks for organised displays only.",
+"more": [
+"Displays are safer and better anyway.",
+"Neighbours shouldn’t sound like a war zone for weeks."
+]
+},
+"b": {
+"name": "Leave them alone",
+"trait": "Rebel",
+"case": "It’s one night of fun and tradition. Banning everything the minute it bothers someone ruins the joy for everyone.",
+"more": [
+"Most people use them safely.",
+"Back-garden fireworks are a family memory."
+]
+}
+}
+]
+}
