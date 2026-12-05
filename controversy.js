@@ -40,15 +40,18 @@
   .cv-tab[aria-current]{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);box-shadow:0 0 18px var(--glow)}
   .cv-tab.soon{opacity:.55;cursor:default}
   .cv-tab:focus-visible,.cv-logo:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .cv-live{position:absolute;right:max(2vw,14px);top:20px;display:none;align-items:center;gap:7px;padding:6px 10px;border-radius:10px;
+  .cv-stats{position:absolute;right:max(2vw,14px);top:20px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .cv-live{display:none;align-items:center;gap:7px;padding:6px 10px;border-radius:10px;
     font:600 12px/1 "DM Sans",system-ui,sans-serif;color:#E9E9F2;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);
     -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);white-space:nowrap}
   .cv-live.on{display:flex}
   .cv-live b{font:700 12px/1 "DM Sans",system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
   .cv-live em{font-style:normal;color:#9D9DB0}
+  .cv-now .cv-pulse{background:#FF3B3B;box-shadow:0 0 0 0 rgba(255,59,59,.65);animation-name:cvR}
+  @keyframes cvR{70%{box-shadow:0 0 0 7px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
   .cv-pulse{width:8px;height:8px;border-radius:2px;background:#3DFF8A;box-shadow:0 0 0 0 rgba(61,255,138,.6);animation:cvP 2s infinite}
   @keyframes cvP{70%{box-shadow:0 0 0 7px rgba(61,255,138,0)}100%{box-shadow:0 0 0 0 rgba(61,255,138,0)}}
-  @media (max-width:980px){.cv{flex-direction:column;align-items:center;gap:8px}.cv-live{position:static;align-self:flex-end;padding:5px 9px;font-size:11px}}
+  @media (max-width:980px){.cv{flex-direction:column;align-items:center;gap:8px}.cv-stats{position:static;align-self:flex-end;flex-direction:row;flex-wrap:wrap;justify-content:flex-end}.cv-live{padding:5px 9px;font-size:11px}}
   @media (max-width:420px){.cv-logo{font-size:12px;letter-spacing:.1em;padding:0 6px}.cv-tab{padding:0 10px}}
   @media (prefers-reduced-motion:reduce){.cv-tab,.cv-more{transition:none}.cv-pulse{animation:none}}`;
   const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -59,7 +62,8 @@
     const style=`--dot:${g.dot};--glow:${g.glow}`;
     return g.soon?`<span class="cv-tab soon" style="${style}" tabindex="0" title="${g.name}">${inner}</span>`
       :`<a class="cv-tab" style="${style}" href="${g.href}"${g===here?' aria-current="page"':""}>${inner}</a>`}).join("")}</div>
-    <div class="cv-live" id="cvLive" role="status"><span class="cv-pulse" aria-hidden="true"></span><span><b id="cvToday">0</b> played today</span><em>·</em><span><b id="cvTotal">0</b> all-time</span></div>`;
+    <div class="cv-stats"><div class="cv-live cv-now" id="cvNow"><span class="cv-pulse" aria-hidden="true"></span><span><b id="cvNowN">1</b> <span id="cvNowL">on now</span></span></div>
+    <div class="cv-live" id="cvLive" role="status"><span class="cv-pulse" aria-hidden="true"></span><span><b id="cvToday">0</b> played today</span><em>·</em><span><b id="cvTotal">0</b> all-time</span></div></div>`;
 
   /* Grow on a real mouse or trackpad pointer (works on iPad with a trackpad too), never on a finger tap. */
   nav.querySelectorAll(".cv-tab").forEach(t=>{
@@ -92,6 +96,43 @@
   counts();setInterval(()=>{if(!document.hidden)counts()},60000);
   /* Games call this after someone answers so the number ticks up straight away. */
   window.CV_refresh=()=>setTimeout(counts,1200);
+
+  /* Live "on now" counter (red dot): everyone with a Controversy page open and visible right now.
+     Uses Supabase Realtime presence, so nothing is stored. One device counts once, even with several tabs. */
+  (function livePresence(){
+    let id;try{id=localStorage.getItem("cv_dev");if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem("cv_dev",id)}}catch(e){id=String(Math.random()).slice(2)}
+    const me=here?here.code:"HOME";
+    const show=state=>{
+      const people=Object.values(state||{});
+      const n=here?people.filter(metas=>metas.some(m=>m.g===me)).length:people.length;
+      const box=nav.querySelector("#cvNow");
+      nav.querySelector("#cvNowN").textContent=fmt(Math.max(1,n));
+      nav.querySelector("#cvNowL").textContent=here?"playing now":"on now";
+      box.setAttribute("aria-label",`${Math.max(1,n)} ${here?"playing "+here.name:"people on Controversy"} right now`);
+      box.classList.add("on");
+    };
+    const lib=()=>new Promise((res,rej)=>{if(window.supabase&&window.supabase.createClient)return res();
+      let s=document.querySelector('script[data-cv-sb]');
+      if(!s){s=document.createElement("script");s.dataset.cvSb="1";s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js";document.head.appendChild(s)}
+      s.addEventListener("load",()=>res());s.addEventListener("error",rej)});
+    async function go(){
+      try{
+        await lib();
+        const sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"cv-live"}});
+        const ch=sb.channel("cv-live",{config:{presence:{key:id}}});
+        let tracked=false,away=null;
+        const track=async()=>{if(!tracked){tracked=true;try{await ch.track({g:me})}catch(e){tracked=false}}};
+        const untrack=async()=>{if(tracked){tracked=false;try{await ch.untrack()}catch(e){}}};
+        ch.on("presence",{event:"sync"},()=>show(ch.presenceState()));
+        ch.subscribe(st=>{if(st==="SUBSCRIBED"&&!document.hidden)track()});
+        /* Only count people who are actually looking: drop out 30s after the tab is hidden, rejoin when back. */
+        document.addEventListener("visibilitychange",()=>{clearTimeout(away);if(document.hidden)away=setTimeout(untrack,30000);else track()});
+        window.CV_presence=ch;
+      }catch(e){}
+    }
+    if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",()=>setTimeout(go,300));
+    window.CV_showLive=show;
+  })();
 
   /* Who's here? Reads the saved login on this device (shared by every page). */
   window.CV_account=()=>{try{const raw=localStorage.getItem("sb-gmvlixcbauhoabzwcfkx-auth-token");if(!raw)return{signedIn:false};
