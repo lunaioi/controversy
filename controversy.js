@@ -53,7 +53,8 @@
   .cv-pulse{width:8px;height:8px;border-radius:2px;background:#3DFF8A;box-shadow:0 0 0 0 rgba(61,255,138,.6);animation:cvP 2s infinite}
   @keyframes cvP{70%{box-shadow:0 0 0 7px rgba(61,255,138,0)}100%{box-shadow:0 0 0 0 rgba(61,255,138,0)}}
   @media (max-width:980px){.cv{flex-direction:column;align-items:center;gap:8px}.cv-stats{position:static;align-self:flex-end;flex-direction:row;flex-wrap:wrap;justify-content:flex-end}.cv-live{padding:5px 9px;font-size:11px}}
-  @media (max-width:420px){.cv-bar{gap:3px;padding:5px}.cv-logo{font-size:11px;letter-spacing:.06em;padding:0 5px}.cv-tab{padding:0 8px;gap:6px}.cv-code{font-size:14px}.cv-tab.soon{display:none}}
+  @media (max-width:420px){.cv-bar{gap:2px;padding:4px}.cv-logo{font-size:10px;letter-spacing:.04em;padding:0 4px}.cv-tab{padding:0 6px;gap:5px;height:34px}.cv-tab i{width:10px;height:10px}.cv-code{font-size:13px;letter-spacing:.04em}}
+  @media (max-width:350px){.cv-logo{display:none}}
   @media (prefers-reduced-motion:reduce){.cv-tab,.cv-more{transition:none}.cv-pulse{animation:none}}`;
   const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
