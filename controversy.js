@@ -5,6 +5,7 @@
     {code:"AOD",name:"Argument of the Day",desc:"Pick a side. See who agrees.",href:"aod.html",dot:"conic-gradient(#FF3B1F 0 50%,#2F5BFF 0 100%)",glow:"rgba(176,60,255,.55)"},
     {code:"ROR",name:"Read the Room",desc:"Slide your answer. See where everyone landed.",href:"ror.html",dot:"#FFD60A",glow:"rgba(255,214,10,.55)"},
     {code:"OTM",name:"Off the Map",desc:"5 facts. 1 mystery country. 3 minutes.",href:"otm.html",dot:"radial-gradient(circle at 35% 30%,#7FD8FF,#2E8BFF 55%,#0A2A5C)",glow:"rgba(46,139,255,.6)"},
+    {code:"WST",name:"Who Silenced Them?",desc:"A new murder every day. 8 minutes to name the killer.",href:"wst.html",dot:"radial-gradient(circle at 35% 30%,#FF9A7A,#E0453A 55%,#4A0F0A)",glow:"rgba(224,69,58,.55)"},
     {code:"???",name:"Next game",desc:"Dropping soon. Stay tuned.",soon:true,dot:"repeating-linear-gradient(45deg,#666 0 3px,#333 3px 6px)",glow:"rgba(255,255,255,.2)"}
   ];
   /* Public project address + publishable key (safe to share; the database rules protect the data). */
@@ -45,9 +46,9 @@
   .cv-row>*{pointer-events:auto}
   .cv-stats{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
   .cv-lb{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;color:#fff;text-decoration:none;font:700 17px/1 "Pixelify Sans",monospace;letter-spacing:.1em;text-transform:uppercase;
-    background:linear-gradient(180deg,#0F7A42,#064D29);box-shadow:0 4px 0 #02290F,0 0 24px rgba(11,98,54,.4);clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px));transition:transform .15s}
+    background:linear-gradient(140deg,rgba(255,255,255,.17),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px rgba(0,0,0,.3);text-shadow:0 1px 2px rgba(0,0,0,.35);clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px));transition:transform .15s}
   .cv-lb:hover{transform:translateY(-2px)}.cv-lb:active{transform:translateY(2px)}
-  .cv-lb[aria-current]{background:linear-gradient(180deg,#2FA866,#0B6236)}
+  .cv-lb[aria-current]{background:linear-gradient(140deg,rgba(255,255,255,.3),rgba(255,255,255,.12))}
   .cv-lb svg{width:22px;height:22px;flex:none}
   .cv-live{display:none;align-items:center;gap:7px;padding:6px 10px;border-radius:10px;
     font:600 12px/1 "DM Sans",system-ui,sans-serif;color:#E9E9F2;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);
@@ -216,14 +217,14 @@
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const lcss=`
   .cv-lvl{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border:0;color:#fff;cursor:pointer;
-    font:700 16px/1 "Pixelify Sans",monospace;letter-spacing:.06em;background:linear-gradient(140deg,rgba(40,38,52,.92),rgba(18,17,24,.95));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    box-shadow:inset 0 0 0 2px rgba(15,122,66,.75),0 10px 30px rgba(0,0,0,.45),0 0 22px rgba(11,98,54,.25);clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+    font:700 16px/1 "Pixelify Sans",monospace;letter-spacing:.06em;background:linear-gradient(140deg,rgba(255,255,255,.15),rgba(255,255,255,.05));-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px rgba(0,0,0,.3);
+    clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
   .cv-lvl[hidden],body.cv-playing .cv-lvl{display:none}
-  .cv-lvl b{display:grid;place-items:center;min-width:46px;height:42px;padding:0 8px;font-size:22px!important;background:linear-gradient(180deg,#0F7A42,#064D29);color:#fff;font:700 16px/1 "PxNum","Pixelify Sans",monospace}
+  .cv-lvl b{display:grid;place-items:center;min-width:46px;height:42px;padding:0 8px;font-size:22px!important;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);color:#fff;font:700 16px/1 "PxNum","Pixelify Sans",monospace}
   .cv-lvl span{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
   .cv-lvl small{font:700 12px/1 "Pixelify Sans",monospace;letter-spacing:.12em;color:#C9C7D6}
-  .cv-lvl i{display:block;width:100px;height:7px;background:rgba(255,255,255,.15)}
-  .cv-lvl i em{display:block;height:100%;background:#2FA866}
+  .cv-lvl i{display:block;width:100px;height:7px;background:rgba(255,255,255,.18)}
+  .cv-lvl i em{display:block;height:100%;background:rgba(255,255,255,.9)}
   .cv-pop{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);z-index:41;width:min(300px,calc(100vw - 24px));padding:18px;color:#F7F6FB;font:15px/1.4 "DM Sans",system-ui,sans-serif;
     background:linear-gradient(150deg,rgba(40,38,52,.97),rgba(18,17,24,.98));box-shadow:inset 0 0 0 2px rgba(255,214,10,.55),0 24px 60px rgba(0,0,0,.55);animation:cvUp .25s cubic-bezier(.2,1.2,.4,1) both;
     clip-path:polygon(0 10px,5px 10px,5px 5px,10px 5px,10px 0,calc(100% - 10px) 0,calc(100% - 10px) 5px,calc(100% - 5px) 5px,calc(100% - 5px) 10px,100% 10px,100% calc(100% - 10px),calc(100% - 5px) calc(100% - 10px),calc(100% - 5px) calc(100% - 5px),calc(100% - 10px) calc(100% - 5px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 5px),5px calc(100% - 5px),5px calc(100% - 10px),0 calc(100% - 10px))}
