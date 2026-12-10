@@ -6,6 +6,7 @@
     {code:"ROR",name:"Read the Room",desc:"Slide your answer. See where everyone landed.",href:"ror.html",dot:"#FFD60A",glow:"rgba(255,214,10,.55)"},
     {code:"OTM",name:"Off the Map",desc:"5 facts. 1 mystery country. 3 minutes.",href:"otm.html",dot:"radial-gradient(circle at 35% 30%,#7FD8FF,#2E8BFF 55%,#0A2A5C)",glow:"rgba(46,139,255,.6)"},
     {code:"WST",name:"Who Silenced Them?",desc:"A new murder every day. 8 minutes to name the killer.",href:"wst.html",dot:"radial-gradient(circle at 35% 30%,#FF9A7A,#E0453A 55%,#4A0F0A)",glow:"rgba(224,69,58,.55)"},
+    {code:"ENC",name:"Encrypted",desc:"A secret message. No key. 30 seconds.",href:"enc.html",dot:"radial-gradient(circle at 35% 30%,#B8FFD6,#39FF88 50%,#0A3A1E)",glow:"rgba(57,255,136,.5)"},
     {code:"???",name:"Next game",desc:"Dropping soon. Stay tuned.",soon:true,dot:"repeating-linear-gradient(45deg,#666 0 3px,#333 3px 6px)",glow:"rgba(255,255,255,.2)"}
   ];
   /* Public project address + publishable key (safe to share; the database rules protect the data). */
