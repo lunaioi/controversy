@@ -673,7 +673,7 @@ function openAcct(){renderAcct();const d=$("acctDlg");if(!d.open)d.showModal()}
 function renderAcct(){
   const sh=$("acctSheet"),n=streak();
   const close='<button class="x" type="button" id="xBtn" aria-label="Close">×</button>';
-  const perks=`<ul class="perks"><li>${CHECK}<span><b>Keep your streak.</b> ${n?`Your ${n}-day streak is saved`:"Every day you vote is saved"}, on any phone or laptop.</span></li><li>${CHECK}<span><b>Reveal your weekly type.</b> Seven verdicts, one personality, ready to post.</span></li><li>${CHECK}<span><b>Free, forever.</b> Just an email and a password. No spam.</span></li></ul>`;
+  const perks=`<ul class="perks"><li>${CHECK}<span><b>Keep your streak.</b> ${n?`Your ${n}-day streak is saved`:"Every day you vote is saved"}, on any phone or laptop.</span></li><li>${CHECK}<span><b>Reveal your weekly type.</b> Seven verdicts, one personality, ready to post.</span></li><li>${CHECK}<span><b>Free, forever.</b> Just an email and a password.</span></li></ul>`;
   if(mode==="supabase"&&account.signedIn){
     sh.innerHTML=`${close}<h2 id="acctTitle">You’re in</h2><p>Signed in as <b>${esc(account.email)}</b>. Your streak and weekly type are saved to your account.</p><div class="row"><button class="ghost" type="button" id="outBtn">Log out</button><button class="cta" type="button" id="doneBtn">${NEXT?NEXT_LABEL[NEXT]:"Back to the argument"}</button></div>`;
   }else if(mode==="supabase"){
@@ -684,7 +684,7 @@ function renderAcct(){
       <label for="pw" style="margin-top:12px">Password${tab==="up"?" (at least 8 characters)":""}</label><input class="field" id="pw" type="password" autocomplete="${tab==="up"?"new-password":"current-password"}" required minlength="${tab==="up"?8:1}">
       <div class="row"><button class="cta" type="submit" id="goBtn">${tab==="up"?"Create my free account":"Log in"}</button></div></form>
       <p class="msg" id="acctMsg" role="status"></p>
-      <p class="note">We only use your email for your account. We never show it to anyone.</p>`;
+      <p class="note">${tab==="up"?"By signing up you’ll get your scores and streaks by email every 3 days. Unsubscribe anytime in one tap. We never show your email to anyone.":"We only use your email for your account. We never show it to anyone."}</p>`;
   }else{
     const on=previewAcct;
     sh.innerHTML=`${close}<h2 id="acctTitle">Free accounts</h2>${perks}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Email settings · Controversy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08070B;--ink:#F7F6FB;--soft:#B8B6C6;--y:#FFD60A;--red:#FF3B1F;--px:"Pixelify Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;min-height:100svh}
+main{max-width:520px;margin:0 auto;padding:40px max(5vw,16px) 60px}
+.logo{display:inline-block;font:700 24px var(--px);letter-spacing:.06em;color:#fff;text-decoration:none}
+.logo span{color:var(--red)}
+.card{margin-top:34px;padding:30px 26px;border-radius:24px;background:#16141D;border:1px solid #2A2735}
+h1{font:700 clamp(30px,8vw,40px)/1.08 var(--px);margin:0 0 12px}
+p{margin:0;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:700 16px "DM Sans";text-decoration:none;cursor:pointer}
+.btn.main{background:var(--y);color:#1A1500;border-color:transparent}
+.btn:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="./">CONTR<span>O</span>VERSY</a>
+  <section class="card" aria-live="polite" id="card">
+    <h1>One sec…</h1>
+    <p>Updating your email settings.</p>
+  </section>
+</main>
+<script>
+{
+const URL_="https://gmvlixcbauhoabzwcfkx.supabase.co",KEY="sb_publishable_K276jok95ABWgy1W93jkgg_ksP147AE";
+const t=new URLSearchParams(location.search).get("t")||"";
+const card=document.getElementById("card");
+const ok=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t);
+async function call(fn){
+  const r=await fetch(`${URL_}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({t})});
+  if(!r.ok)throw new Error(r.status);return r.json();
+}
+function show(h,p,btns){card.innerHTML=`<h1>${h}</h1><p>${p}</p><div class="row">${btns}</div>`}
+const home='<a class="btn main" href="./">Play today’s games ▸</a>';
+async function unsub(){
+  try{
+    const done=await call("email_unsubscribe");
+    if(!done)return show("Link not recognised","This unsubscribe link didn’t match an account. It may have been copied wrong. Try tapping it again from the email.",home);
+    show("You’re unsubscribed","You won’t get any more check-in emails from Controversy. Your account, streaks and points are all still saved.",`<button class="btn" type="button" id="re">Changed your mind? Resubscribe</button>${home}`);
+    document.getElementById("re").onclick=resub;
+  }catch(e){show("Something went wrong","We couldn’t update your settings just now. Check your internet and tap the link in the email again.",home)}
+}
+async function resub(){
+  const b=document.getElementById("re");b.disabled=true;b.textContent="Resubscribing…";
+  try{await call("email_resubscribe");show("You’re back in 🎉","You’ll get your scores and streaks every 3 days again.",home)}
+  catch(e){b.disabled=false;b.textContent="Couldn’t resubscribe. Try again"}
+}
+if(ok)unsub();else show("Link not recognised","This page needs the unsubscribe link from one of our emails. Open the email and tap “Unsubscribe in one tap”.",home);
+}
+</script>
+</body>
+</html>
